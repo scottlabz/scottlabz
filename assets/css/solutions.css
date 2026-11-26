@@ -1830,20 +1830,6 @@ body:not(.is-preload) .sx-jump-list li {
 .sx-contact-steps {
   grid-area: steps;
 }
-.sx-book {
-  margin: 0 0 0.5rem;
-}
-.sx-book-note {
-  margin: 0;
-  font-size: 0.9rem;
-  color: #64748b;
-}
-.button.book-proton {
-  background-color: #6d4aff;
-}
-.button.book-proton:hover {
-  background-color: #593dd6;
-}
 .sx-form-card {
   padding: 2rem;
   background: #ffffff;
