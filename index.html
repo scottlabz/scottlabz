@@ -160,7 +160,7 @@
         align-items: center;
         max-width: 1180px;
         margin: 0 auto;
-        padding: 5.5rem 1.5rem 4.5rem;
+        padding: 4rem 1.5rem 3.5rem;
       }
       .hx-eyebrow {
         margin: 0 0 1.1rem;
@@ -221,7 +221,7 @@
       .hx-visual {
         position: relative;
         margin: 0;
-        padding: 1.5rem 0 2.5rem;
+        padding: 0;
       }
       .hx-card {
         position: relative;
@@ -387,32 +387,31 @@
         border-color: #93c5fd;
         color: #1d4ed8;
       }
-      .hx-chip {
-        position: absolute;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.55rem 0.9rem;
+      /* Status pills in a row under the card (they used to float over
+         its corners and covered the card's text). */
+      .hx-chips {
+        margin: 0.6rem 0 0;
+        padding: 0.15rem 1.1rem;
         border: 1px solid #dbe3ec;
-        border-radius: 999px;
+        border-radius: 12px;
+        background: #ffffff;
+        box-shadow: 0 10px 24px -16px rgba(15, 23, 42, 0.3);
+      }
+      .hx-chip {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        margin: 0;
+        padding: 0.45rem 0;
         font-size: 0.8rem;
         font-weight: 600;
-        white-space: nowrap;
-        background: #ffffff;
         color: #0f172a;
-        box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.25);
-        animation: hx-float 6s ease-in-out infinite;
       }
-      .hx-chip-a {
-        top: 0;
-        right: -0.75rem;
-      }
-      .hx-chip-b {
-        bottom: 0.75rem;
-        left: -1.25rem;
-        animation-delay: -3s;
+      .hx-chip + .hx-chip {
+        border-top: 1px solid #eef2f6;
       }
       .hx-chip-dot {
+        flex: none;
         width: 0.55rem;
         height: 0.55rem;
         border-radius: 50%;
@@ -423,17 +422,8 @@
         background: #b45309;
         box-shadow: 0 0 0 4px rgba(180, 83, 9, 0.16);
       }
-      @keyframes hx-float {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-6px);
-        }
-      }
       .hx-caption {
-        margin-top: 0.85rem;
+        margin-top: 0.5rem;
         font-size: 0.75rem;
         text-align: right;
         color: #64748b;
@@ -734,12 +724,6 @@
         .hx-section-inner {
           padding: 3.5rem 1.25rem;
         }
-        .hx-chip-a {
-          right: 0;
-        }
-        .hx-chip-b {
-          left: 0;
-        }
         /* Phones: the label sits above the scrolling row, the logos are
            smaller, and the loop runs a little faster. */
         .hx-proof-inner {
@@ -781,9 +765,6 @@
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        .hx-chip {
-          animation: none;
-        }
         .hx-chart .hx-line,
         .hx-chart .hx-fixed,
         .hx-row-after,
@@ -1132,8 +1113,10 @@
                 </div>
                 <a href="/field-notes/the-property-that-was-counting-twice" class="hx-card-link">Read how it was found<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
               </div>
-              <p class="hx-chip hx-chip-a" aria-hidden="true"><span class="hx-chip-dot"></span>Game day traffic spike, storefront holding</p>
-              <p class="hx-chip hx-chip-b" aria-hidden="true"><span class="hx-chip-dot"></span>Tracking validated before launch</p>
+              <div class="hx-chips" aria-hidden="true">
+                <p class="hx-chip hx-chip-a"><span class="hx-chip-dot"></span>Game day traffic spike, storefront holding</p>
+                <p class="hx-chip hx-chip-b"><span class="hx-chip-dot"></span>Tracking validated before launch</p>
+              </div>
               <figcaption class="hx-caption">Illustration of a real Field Note</figcaption>
             </figure>
           </div>
