@@ -876,6 +876,92 @@
         --g-grad: linear-gradient(90deg, #1e3a5f, #4c8bf5);
         background: #ffffff;
       }
+      /* The grant and the dog shelter program share one full-width band,
+         split by a slash (Scott, 2026-12-16): the grant on the light side,
+         the shelter program on the shelter page's paper color and brass. On the homepage this replaced
+         the grant's two site frames and its rounded card. */
+      section.home-grant {
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 20% 30%, rgba(76, 139, 245, 0.1), transparent 45%),
+          linear-gradient(135deg, #f3f7fd 0%, #ffffff 60%);
+      }
+      /* The shelter side uses the shelter page's warm paper; the slash is
+         a navy line, the closing band's color below it. */
+      section.home-grant::before,
+      section.home-grant::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      section.home-grant::before {
+        background: #1e3a5f;
+        clip-path: polygon(53.6% 0, 100% 0, 100% 100%, 45.6% 100%);
+      }
+      section.home-grant::after {
+        background-color: #faf6ee;
+        /* The shelter page's chain-link lattice, in brass. */
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M0 22 22 0l22 22-22 22z' fill='none' stroke='%23a0762a' stroke-opacity='.16' stroke-width='1.5'/%3E%3C/svg%3E");
+        clip-path: polygon(54% 0, 100% 0, 100% 100%, 46% 100%);
+      }
+      section.home-grant .grant-hero {
+        position: relative;
+        z-index: 1;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16%;
+        align-items: start;
+        padding: 0;
+        border-radius: 0;
+        background: none;
+      }
+      /* Each side's text sits toward the middle of its own side, clear of
+         the slash. */
+      section.home-grant .grant-hero > div {
+        max-width: 600px;
+        justify-self: center;
+      }
+      /* Gradient text is clipped to the line box, so the extra bottom
+         padding keeps descenders (the g in "Dog") from being cut. */
+      section.home-grant h2 {
+        padding-bottom: 0.12em;
+        margin-bottom: 0.85rem;
+      }
+      section.home-grant .home-shelter h2 {
+        background: linear-gradient(90deg, #85601a, #c99a3f);
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+      section.home-grant .home-shelter .grant-lede {
+        color: #4a5a6e;
+      }
+      section.home-grant .home-shelter .grant-actions .button.primary {
+        background: #85601a !important;
+        color: #ffffff !important;
+      }
+      section.home-grant .home-shelter .grant-actions a.grant-quiet {
+        color: #85601a;
+      }
+      section.home-grant .home-shelter .grant-actions .button.primary:hover {
+        background: #6d4e14 !important;
+      }
+      @media screen and (max-width: 860px) {
+        section.home-grant::before {
+          clip-path: polygon(0 51.6%, 100% 46.6%, 100% 100%, 0 100%);
+        }
+        section.home-grant::after {
+          clip-path: polygon(0 52%, 100% 47%, 100% 100%, 0 100%);
+        }
+        section.home-grant .grant-hero {
+          grid-template-columns: 1fr;
+          gap: 7rem;
+        }
+        section.home-grant .grant-hero > div {
+          max-width: none;
+          justify-self: stretch;
+        }
+      }
       .home-grant-inner {
         max-width: 1600px;
         margin: 0 auto;
@@ -1452,7 +1538,7 @@
         </section>
         <!-- Website Grant: the yearly free-website grant. Facts match
              /website-grant; years roll over via website-grant.js. -->
-        <section class="home-grant" aria-labelledby="home-grant-title">
+        <section class="home-grant" aria-labelledby="home-grant-title home-shelter-title">
           <div class="home-grant-inner">
           <div class="grant-hero">
             <div>
@@ -1465,23 +1551,15 @@
               </div>
               <p class="grant-note">Applications close March 31, <span data-grant-year>2027</span>. No purchase or payment required.</p>
             </div>
-            <div class="grant-frames" aria-hidden="true">
-              <div class="grant-frame">
-                <div class="grant-frame-bar"><i></i><i></i><i></i><span class="grant-frame-url">www.your-business.com</span></div>
-                <div class="grant-frame-body">
-                  <strong>Your business</strong>
-                  <span></span><span></span>
-                  <div class="grant-bars"><b></b><b></b><b></b><b></b><b></b></div>
-                </div>
+            <div class="home-shelter">
+              <p class="grant-status">Applications open</p>
+              <h2 id="home-shelter-title">Free Websites for 501(c)(3) Dog Shelters</h2>
+              <p class="grant-lede">Registered dog shelters can apply any time for a website designed, built, and launched at no cost, so adopters, fosters, volunteers, and donors can find them and know how to help.</p>
+              <div class="grant-actions">
+                <a href="/free-websites-for-dog-shelters#apply" class="button primary">Apply for a shelter site</a>
+                <a href="/free-websites-for-dog-shelters#how-it-works" class="grant-quiet">How it works</a>
               </div>
-              <div class="grant-frame">
-                <div class="grant-frame-bar"><i></i><i></i><i></i><span class="grant-frame-url">www.your-business.com</span></div>
-                <div class="grant-frame-body">
-                  <strong>Your business</strong>
-                  <span></span><span></span>
-                  <div class="grant-bars"><b></b><b></b><b></b><b></b><b></b></div>
-                </div>
-              </div>
+              <p class="grant-note">Rolling applications. No purchase or payment required.</p>
             </div>
           </div>
           </div>
