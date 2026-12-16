@@ -123,6 +123,7 @@
     <meta name="twitter:image" content="https://scottlabz.com/images/og-share.png" />
 
     <link rel="stylesheet" href="assets/css/solutions-min.css?v=b25f325499" />
+    <link rel="stylesheet" href="assets/css/grant-band-min.css" />
   </head>
 
   <body class="is-preload">
@@ -214,13 +215,42 @@
                 <p>A direct reply about the right starting point, whether that's an audit, an implementation, or something else.</p>
               </li>
               </ol>
-              <p class="sx-contact-grant">Not ready for a paid project? <a href="/website-grant">See the Website Grant</a> - two free websites a year for Illinois businesses.</p>
             </div>
+          </div>
+        </section>
+        <!-- Website Grant and dog shelter band, the same as the homepage's
+             (styles in grant-band.css). Facts match
+             /website-grant; years roll over via website-grant.js. -->
+        <section class="home-grant" aria-labelledby="home-grant-title home-shelter-title">
+          <div class="home-grant-inner">
+          <div class="grant-hero">
+            <div>
+              <p class="grant-status"><span><span data-grant-year>2027</span> applications open<span class="grant-countdown" data-grant-countdown hidden></span></span></p>
+              <h2 id="home-grant-title">Illinois Small Business Website Grant</h2>
+              <p class="grant-lede">Each year, two Illinois businesses receive a new website, designed, built, measured, and launched at no cost. Winners are chosen by reading every application, not by drawing names.</p>
+              <div class="grant-actions">
+                <a href="/website-grant#apply" class="button primary">Apply for the <span data-grant-year>2027</span> grant</a>
+                <a href="/website-grant#how-it-works" class="grant-quiet">How it works</a>
+              </div>
+              <p class="grant-note">Applications close March 31, <span data-grant-year>2027</span>. No purchase or payment required.</p>
+            </div>
+            <div class="home-shelter">
+              <p class="grant-status">Applications open</p>
+              <h2 id="home-shelter-title">Free Websites for 501(c)(3) Dog Shelters</h2>
+              <p class="grant-lede">Registered dog shelters can apply any time for a website designed, built, and launched at no cost, so adopters, fosters, volunteers, and donors can find them and know how to help.</p>
+              <div class="grant-actions">
+                <a href="/free-websites-for-dog-shelters#apply" class="button primary">Apply for a shelter site</a>
+                <a href="/free-websites-for-dog-shelters#how-it-works" class="grant-quiet">How it works</a>
+              </div>
+              <p class="grant-note">Rolling applications. No purchase or payment required.</p>
+            </div>
+          </div>
           </div>
         </section>
       </main>
 
       <script src="/assets/js/smooth-scroll.js?v=2418fdee53" defer></script>
+      <script src="/assets/js/website-grant.js?v=cf2ae632f9" defer></script>
       <script src="/assets/js/main-min.js?v=f697f0f060" defer></script>
       <script src="/assets/js/footer-min.js?v=a3c747e314" defer></script>
       <scott-footer
