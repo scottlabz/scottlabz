@@ -258,6 +258,14 @@ class ScottFooter extends HTMLElement {
                  edge to edge and meeting the rule between the rows. Below 1100px
                  every section stacks, with thin rules between. -->
             <style>
+              /* A white rule where the closing band (or any page) meets
+                 the footer, with a shadow cast down from it onto the
+                 footer (Scott, 2026-12-16). */
+              scott-footer > footer {
+                position: relative;
+                border-top: 3px solid #ffffff;
+                box-shadow: inset 0 22px 26px -16px rgba(0, 0, 0, 0.5);
+              }
               /* No gap above the grid, so the first row's dividers run up
                  to the line above the strip (the top of .copyright). */
               scott-footer .copyright {
@@ -348,7 +356,7 @@ class ScottFooter extends HTMLElement {
             </p>
 
             <p class="footer-bar-item">
-              Independent Analytics &amp; Digital Firm
+              <a href="/why-us" style="text-decoration: none; border-bottom: none;">Independent Analytics &amp; Digital Practice</a>
             </p>
 
             <p class="footer-bar-item">

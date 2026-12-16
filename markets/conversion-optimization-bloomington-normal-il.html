@@ -129,6 +129,7 @@
     <meta name="twitter:image" content="https://scottlabz.com/images/og-share.png" />
 
     <link rel="stylesheet" href="../assets/css/solutions-min.css?v=30afea161b" />
+    <link rel="stylesheet" href="../assets/css/grant-band-min.css" />
   </head>
 
   <body class="is-preload">
@@ -145,12 +146,11 @@
     <scott-nav></scott-nav>
 
     <div id="wrapper" class="divided">
-      <main id="main-content" class="sx-page" style="--sx: #0f766e; --sx-soft: #f0fdfa">
+      <main id="main-content" class="sx-page is-market" style="--sx: #0f766e; --sx-soft: #f0fdfa">
         <section class="sx-hero" aria-labelledby="sx-title" data-analytics-section="hero">
           <div class="sx-hero-inner">
             <div class="sx-copy">
-              <span class="sx-market-badge"><span class="market-icon icon-optimization"><i class="fas fa-flask" aria-hidden="true"></i></span></span>
-              <h1 id="sx-title" class="sx-title"><span class="sx-eyebrow">Bloomington-Normal, Illinois</span>Conversion Optimization</h1>
+              <h1 id="sx-title" class="sx-title"><span class="sx-eyebrow"><span class="sx-market-badge"><span class="market-icon icon-optimization"><i class="fas fa-flask" aria-hidden="true"></i></span></span><span class="sx-eyebrow-text">Bloomington-Normal, Illinois</span></span>Conversion Optimization</h1>
               <p class="sx-lede">Changes that earn their place before they roll out broadly.</p>
               <p class="sx-lede"><strong ><a href="/conversion-optimization" >Local conversion optimization</a ></strong >, so a McLean County business can test a change and know whether it actually worked, instead of guessing and hoping.</p>
               <div class="sx-actions">
@@ -248,6 +248,33 @@
         </section>
 
 
+        <!-- Website Grant and dog shelter band, the short version of the
+             homepage's (styles in grant-band.css, .is-compact). -->
+        <section class="home-grant is-compact" aria-labelledby="home-grant-title home-shelter-title">
+          <div class="home-grant-inner">
+          <div class="grant-hero">
+            <div>
+              <p class="grant-status"><span><span data-grant-year>2027</span> applications open<span class="grant-countdown" data-grant-countdown hidden></span></span></p>
+              <h2 id="home-grant-title">Illinois Small Business Website Grant</h2>
+              <p class="grant-lede">Each year, two Illinois businesses receive a new website, built and launched at no cost.</p>
+              <div class="grant-actions">
+                <a href="/website-grant#apply" class="button primary">Apply for the <span data-grant-year>2027</span> grant</a>
+                <a href="/website-grant#how-it-works" class="grant-quiet">How it works</a>
+              </div>
+            </div>
+            <div class="home-shelter">
+              <p class="grant-status">Applications open</p>
+              <h2 id="home-shelter-title">Free Websites for 501(c)(3) Dog Shelters</h2>
+              <p class="grant-lede">Registered dog shelters can apply any time for a website built and launched at no cost.</p>
+              <div class="grant-actions">
+                <a href="/free-websites-for-dog-shelters#apply" class="button primary">Apply for a shelter site</a>
+                <a href="/free-websites-for-dog-shelters#how-it-works" class="grant-quiet">How it works</a>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
+
         <section class="sx-faq" aria-labelledby="sx-faq-title">
           <div class="sx-section-inner">
             <div class="sx-section-head">
@@ -285,7 +312,7 @@
           </div>
         </section>
 
-        <section class="sx-statement" aria-label="Closing">
+        <section class="sx-statement is-striped" aria-label="Closing">
           <div class="sx-section-inner">
             <p class="sx-quote"><strong>Helping businesses across Bloomington-Normal</strong> replace guesswork with evidence, one tested change at a time.</p>
           </div>
@@ -293,8 +320,8 @@
 
         <section class="sx-cta" aria-labelledby="sx-cta-title">
           <div class="sx-section-inner">
-            <h2 id="sx-cta-title">Partner with us</h2>
-            <p>Let's connect to review your current business objectives.</p>
+            <h2 id="sx-cta-title">Work with someone local</h2>
+            <p>Tell Scott what your business needs next. Expect a direct reply within one business day.</p>
             <ul class="actions special">
               <li>
                 <a href="/contact" class="button big wide alt">Talk to Scott</a>
@@ -305,6 +332,7 @@
       </main>
 
       <script src="/assets/js/smooth-scroll.js?v=2418fdee53" defer></script>
+      <script src="/assets/js/website-grant.js?v=cf2ae632f9" defer></script>
       <script src="/assets/js/main-min.js?v=f697f0f060" defer></script>
       <script src="/assets/js/footer-min.js?v=a3c747e314" defer></script>
 

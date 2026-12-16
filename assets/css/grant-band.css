@@ -25,6 +25,11 @@
 section.home-grant {
   position: relative;
   overflow: hidden;
+  /* Navy rules top and bottom, the slash line's color (Scott, 2026-12-16).
+     The slash layers sit inside the padding box, so the borders stay
+     whole across both sides. */
+  border-top: 3px solid #1e3a5f;
+  border-bottom: 3px solid #1e3a5f;
   background:
     radial-gradient(circle at 20% 30%, rgba(76, 139, 245, 0.1), transparent 45%),
     linear-gradient(135deg, #f3f7fd 0%, #ffffff 60%);
@@ -221,5 +226,43 @@ section.home-grant .home-shelter .grant-note {
   }
   .home-grant h2 {
     font-size: 2.3rem;
+  }
+}
+
+/* Short version (.is-compact) for /web-digital and the market pages
+   (Scott, 2026-12-16): about half the height, one-sentence ledes and no
+   notes in the markup, and the top and bottom rules in the page's accent
+   color (--sx from the page's <main>). The homepage and contact page keep
+   the full band. */
+section.home-grant.is-compact {
+  border-color: var(--sx, #1e3a5f);
+}
+.home-grant.is-compact .home-grant-inner {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+.home-grant.is-compact h2 {
+  margin-bottom: 0.6rem;
+  font-size: 2.4rem;
+}
+.home-grant.is-compact .grant-status {
+  margin-bottom: 0.75rem;
+}
+.home-grant.is-compact .grant-lede {
+  margin-bottom: 1.25rem;
+  font-size: 1.05rem;
+}
+@media screen and (max-width: 860px) {
+  section.home-grant.is-compact .grant-hero {
+    gap: 5rem;
+  }
+}
+@media screen and (max-width: 736px) {
+  .home-grant.is-compact .home-grant-inner {
+    padding-top: 2.25rem;
+    padding-bottom: 2.25rem;
+  }
+  .home-grant.is-compact h2 {
+    font-size: 1.9rem;
   }
 }
