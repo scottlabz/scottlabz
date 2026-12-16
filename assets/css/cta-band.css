@@ -105,3 +105,421 @@ main:has(> .cta-band:last-child) {
     font-size: 2rem;
   }
 }
+
+/*
+ * Also shared by the case-study pages, since every one of them loads this
+ * file: the deep-dive card grid and the "Explore More Case Studies" block.
+ */
+
+/* Deep-dive cards inside a case-section (a client page and its
+   deep-dives page): two large cards per row instead of four narrow ones. */
+.case-section .cs-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+  margin-top: 1.5rem;
+}
+
+.case-section .cs-card-body {
+  padding: 1.35rem 1.5rem 1.5rem;
+}
+
+.case-section .cs-card .cs-card-title {
+  font-size: 1.35rem;
+}
+
+.case-section .cs-card-text {
+  font-size: 1rem;
+}
+
+/* Explore More Case Studies: each link is a tile with an arrow. Below
+   them, "Back to..." is filled navy, "View all case studies" filled blue,
+   and the deep-dives link outlined. */
+.cs-explore ul.alt {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.85rem;
+  margin: 1.25rem 0 0;
+}
+
+.cs-explore ul.alt li,
+.cs-explore ul.alt li:first-child {
+  border: 0;
+  padding: 0;
+}
+
+.cs-explore ul.alt li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 100%;
+  padding: 0.75rem 1.1rem;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-left: 4px solid #1e3a5f;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.cs-explore ul.alt li a::after {
+  content: "\2192";
+  flex: none;
+  color: #2563eb;
+  font-size: 1.2em;
+  transition: transform 0.2s ease;
+}
+
+.cs-explore ul.alt li a:hover,
+.cs-explore ul.alt li a:focus-visible {
+  transform: translateY(-2px);
+  border-left-color: #2563eb;
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
+}
+
+.cs-explore ul.alt li a:hover::after,
+.cs-explore ul.alt li a:focus-visible::after {
+  transform: translateX(4px);
+}
+
+.cs-explore-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.25rem 0 0;
+}
+
+.case-section.cs-explore p.cs-explore-links > a {
+  display: inline-block;
+  padding: 0.65rem 1.35rem;
+  border: 1px solid #1e3a5f;
+  border-radius: 8px;
+  color: #1e3a5f;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.case-section.cs-explore p.cs-explore-links > a:hover,
+.case-section.cs-explore p.cs-explore-links > a:focus-visible {
+  background: #1e3a5f;
+  color: #ffffff;
+}
+
+/* "Back to..." links are filled navy. */
+.case-section.cs-explore p.cs-explore-links > a[href^="/case-studies/"]:not([href$="/deep-dives"]) {
+  background: #1e3a5f;
+  color: #ffffff;
+}
+
+.case-section.cs-explore p.cs-explore-links > a[href^="/case-studies/"]:not([href$="/deep-dives"]):hover,
+.case-section.cs-explore p.cs-explore-links > a[href^="/case-studies/"]:not([href$="/deep-dives"]):focus-visible {
+  background: #0f2440;
+  border-color: #0f2440;
+}
+
+/* "View all case studies" is the main way out, so it's filled blue. */
+.case-section.cs-explore p.cs-explore-links > a[href="/case-studies"] {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.case-section.cs-explore p.cs-explore-links > a[href="/case-studies"]:hover,
+.case-section.cs-explore p.cs-explore-links > a[href="/case-studies"]:focus-visible {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+/* The deep-dives page: one card per row, image beside the text. */
+.case-section .cs-grid.is-rows {
+  grid-template-columns: 1fr;
+}
+
+.cs-grid.is-rows .cs-card {
+  flex-direction: row;
+}
+
+.cs-grid.is-rows .cs-card img {
+  width: 40%;
+  flex: none;
+}
+
+.cs-grid.is-rows .cs-card-body {
+  justify-content: center;
+}
+
+@media screen and (max-width: 736px) {
+  .case-section .cs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-grid.is-rows .cs-card {
+    flex-direction: column;
+  }
+
+  .cs-grid.is-rows .cs-card img {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-explore ul.alt li a,
+  .cs-explore ul.alt li a::after {
+    transition: none;
+  }
+}
+
+/* Section titles on the case-study pages ("Project Overview", "The
+   Challenge", "Workstream Deep Dives", "Explore More Case Studies"):
+   blue with a short bar in front, the same treatment as the section
+   titles on the rest of the site. */
+.case-section > h2,
+.case-section > h3 {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.case-section > h2::before,
+.case-section > h3::before {
+  content: "";
+  /* A small bar chart: three bars rising left to right. */
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-right: 0.6rem;
+  background:
+    linear-gradient(var(--title-bar, #2563eb), var(--title-bar, #2563eb)) 0 100% / 24% 40% no-repeat,
+    linear-gradient(var(--title-bar, #2563eb), var(--title-bar, #2563eb)) 50% 100% / 24% 70% no-repeat,
+    linear-gradient(var(--title-bar, #2563eb), var(--title-bar, #2563eb)) 100% 100% / 24% 100% no-repeat;
+  vertical-align: -0.05em;
+}
+
+/* Field Notes "Keep reading" (FN-RELATED, generated): taken out of the
+   boxed article column and run as a full-width band just above the
+   closing band, with the three notes as cards side by side. The side
+   margins break out of the column the same way .cta-band does; the side
+   padding keeps the content in a 1600px column. */
+.section-block.fn-related {
+  margin: 1rem calc(50% - 50vw) 0;
+  padding: 4rem max(1.5rem, calc(50vw - 800px));
+  background: #f1f5f9;
+  border: 0;
+  border-top: 1px solid #dbe5ee;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.section-block.fn-related::before {
+  display: none;
+}
+
+.fn-related > h2 {
+  margin: 0 0 1.5rem;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.fn-related > h2::before {
+  content: "";
+  /* A small bar chart: three bars rising left to right. */
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-right: 0.6rem;
+  background:
+    linear-gradient(var(--title-bar, #2563eb), var(--title-bar, #2563eb)) 0 100% / 24% 40% no-repeat,
+    linear-gradient(var(--title-bar, #2563eb), var(--title-bar, #2563eb)) 50% 100% / 24% 70% no-repeat,
+    linear-gradient(var(--title-bar, #2563eb), var(--title-bar, #2563eb)) 100% 100% / 24% 100% no-repeat;
+  vertical-align: -0.05em;
+}
+
+.fn-related .related-notes {
+  margin: 0;
+}
+
+.fn-related .related-notes ul {
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1.25rem;
+}
+
+.fn-related .related-notes a {
+  height: 100%;
+  padding: 1.5rem 1.6rem;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fn-related .related-notes a:hover,
+.fn-related .related-notes a:focus-visible {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
+}
+
+.fn-related .rn-title {
+  margin-bottom: 0.4rem;
+  font-size: 1.1rem;
+  color: #0f172a;
+}
+
+.fn-related .related-work-all {
+  margin: 2rem 0 0;
+}
+
+.fn-related .related-work-all a {
+  display: inline-block;
+  padding: 0.65rem 1.35rem;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.fn-related .related-work-all a:hover,
+.fn-related .related-work-all a:focus-visible {
+  background: #1d4ed8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fn-related .related-notes a {
+    transition: none;
+  }
+}
+
+/* A case-section without its box, run the full width of the window with
+   its content in a 1600px column (the deep-dives page's card list). */
+.case-section.is-full {
+  margin: 0 calc(50% - 50vw) 2.5rem;
+  padding: 3rem max(1.5rem, calc(50vw - 800px));
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Explore More Case Studies runs as a full-width light band right above
+   the closing band, like a Field Note's "Keep reading", with its content
+   in the 1600px column. */
+.case-section.cs-explore {
+  margin: 1rem calc(50% - 50vw) 0;
+  padding: 4rem max(1.5rem, calc(50vw - 800px));
+  background: #f1f5f9;
+  border: 0;
+  border-top: 1px solid #dbe5ee;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.case-section.cs-explore ul.alt {
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 1.25rem;
+}
+
+.case-section.cs-explore ul.alt li a {
+  padding: 0.9rem 1.25rem;
+  font-size: 1rem;
+}
+
+/* main.css pads list items top and bottom (not the first and last), which
+   made the tiles uneven heights. */
+.case-section.cs-explore ul.alt > li {
+  padding: 0 !important;
+}
+
+/* Sit the band flush on the closing band: drop the column's bottom
+   padding when the band is the last thing in it. */
+.case-study-hero.banner.style1 .content:has(> .cs-explore:last-child) {
+  padding-bottom: 0;
+}
+
+/* Field Note and Insight articles: the sections are open, not boxed.
+   No rule between them (Scott, 2026-12-16: noise); their titles get the site's section
+   title treatment. "Keep reading" (.fn-related) has its own band above. */
+main.service-content .section-block:not(.fn-related),
+main.seo-page .section-block {
+  margin: 0 0 3.5rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+main.service-content .section-block:not(.fn-related)::before,
+main.seo-page .section-block::before {
+  display: none;
+}
+
+main.service-content .section-block:not(.fn-related) > h2,
+main.seo-page .section-block > h2 {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+main.service-content .section-block:not(.fn-related) > h2::before,
+main.seo-page .section-block > h2::before {
+  content: "";
+  /* A small bar chart: three bars rising left to right. */
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-right: 0.6rem;
+  background:
+    linear-gradient(var(--title-bar, #2563eb), var(--title-bar, #2563eb)) 0 100% / 24% 40% no-repeat,
+    linear-gradient(var(--title-bar, #2563eb), var(--title-bar, #2563eb)) 50% 100% / 24% 70% no-repeat,
+    linear-gradient(var(--title-bar, #2563eb), var(--title-bar, #2563eb)) 100% 100% / 24% 100% no-repeat;
+  vertical-align: -0.05em;
+}
+
+/* Spread the Explore More tiles and buttons across the full row, however
+   many there are, so two links don't leave empty columns. */
+.case-section.cs-explore ul.alt {
+  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+}
+
+.case-section.cs-explore .cs-explore-links {
+  gap: 1.25rem;
+}
+
+.case-section.cs-explore p.cs-explore-links > a {
+  flex: 1 1 16rem;
+  text-align: center;
+}
+
+/* Section titles: a faint blue wash behind the title, fading out to the
+   right, to go with the bar in front. */
+.case-section > h2,
+.case-section > h3,
+.fn-related > h2,
+main.service-content .section-block:not(.fn-related) > h2,
+main.seo-page .section-block > h2 {
+  padding: 0.3em 0.6em;
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.09), transparent 60%);
+}
+
+/* Deep dive pages (main.is-deep-dive) and client case study pages
+   (main.is-case-study): the title box and the Project
+   Overview box under it stay boxed, since they sit on the header photo;
+   the sections below are open, not boxed, with no rule between them. */
+main.is-deep-dive .hero-box + .case-section ~ .case-section:not(.cs-explore):not(.is-full),
+main.is-case-study .hero-box + .case-section ~ .case-section:not(.cs-explore):not(.is-full) {
+  margin: 0 0 3.5rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}

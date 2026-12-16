@@ -9,7 +9,7 @@ class ScottFooter extends HTMLElement {
 
         <div class="inner"
           style="
-            max-width:min(1100px, 100%);
+            max-width:min(1600px, 100%);
             margin:0 auto;
             padding:2rem 1rem;
             border-top: 1px solid rgba(160, 160, 160, .2);
@@ -20,7 +20,7 @@ class ScottFooter extends HTMLElement {
 
             <!-- BRAND -->
 
-            <div style="flex:2;min-width:260px;">
+            <div style="flex:2;min-width:260px;padding-right:3rem;">
               <div class="logo-wrapper" style="margin-bottom:.75rem;">
                 <a href="/" style="border-bottom:none;">
                   <span class="h3" style="display:inline-flex;align-items:center;">
@@ -193,6 +193,12 @@ class ScottFooter extends HTMLElement {
                     Website Grant
                   </a>
                 </li>
+
+                <li>
+                  <a href="/free-websites-for-dog-shelters">
+                    Shelter Websites
+                  </a>
+                </li>
               </ul>
             </div>
 
@@ -247,38 +253,126 @@ class ScottFooter extends HTMLElement {
 
           <div class="copyright">
 
-            <p style="margin: 0 0 0.7rem 0;">
-              &copy;
-              <span id="footer-year"></span>
-              Scott Labz, LLC.
-              All rights reserved.
-              <br />
-              Independent Analytics &amp; Digital Firm
-              <br />
-              <span style="font-size:small;"><a href="/markets/bloomington-normal-il" style="text-decoration: none; background: linear-gradient(90deg, #1e3a5f, #4c8bf5); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Bloomington-Normal, McLean County, Illinois, USA</a></span>
+            <!-- The bottom strip: a grid of two rows (company and place;
+                 then links and social icons), its thin dividers running
+                 edge to edge and meeting the rule between the rows. Below 1100px
+                 every section stacks, with thin rules between. -->
+            <style>
+              /* No gap above the grid, so the first row's dividers run up
+                 to the line above the strip (the top of .copyright). */
+              scott-footer .copyright {
+                padding-top: 0;
+              }
+              scott-footer .footer-bar {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                width: fit-content;
+                margin: 0 auto;
+              }
+              scott-footer .footer-bar-row {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              }
+              scott-footer .footer-bar-row + .footer-bar-row {
+                border-top: 1px solid rgba(160, 160, 160, 0.35);
+              }
+              /* Items fill their row's height, so the dividers run from
+                 edge to edge and meet the line between the rows. */
+              scott-footer .footer-bar-row {
+                align-items: stretch;
+              }
+              scott-footer .footer-bar-item {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0;
+                padding: 0.9rem 1.25rem;
+                border-left: 1px solid rgba(160, 160, 160, 0.35);
+              }
+              scott-footer .footer-bar-row + .footer-bar-row .footer-bar-item {
+                flex: 1 1 0;
+              }
+              scott-footer .footer-bar-item:first-child {
+                border-left: 0;
+              }
+              scott-footer .footer-bar-links {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+              }
+              scott-footer .footer-bar-links span {
+                width: 1px;
+                height: 1em;
+                background: rgba(160, 160, 160, 0.5);
+              }
+              @media (max-width: 1100px) {
+                scott-footer .footer-bar {
+                  width: 100%;
+                  max-width: 36rem;
+                }
+                scott-footer .footer-bar-row {
+                  flex-direction: column;
+                  width: 100%;
+                }
+                scott-footer .footer-bar-row + .footer-bar-row {
+                  margin-top: 0;
+                  padding-top: 0;
+                }
+                scott-footer .footer-bar-item {
+                  width: 100%;
+                  padding: 0.75rem 0;
+                  border-left: 0;
+                  border-top: 1px solid rgba(160, 160, 160, 0.25);
+                  text-align: center;
+                }
+                scott-footer .footer-bar-row:first-child .footer-bar-item:first-child {
+                  border-top: 0;
+                }
+                scott-footer .footer-bar-row + .footer-bar-row .footer-bar-item:first-child {
+                  border-top: 0;
+                }
+                scott-footer .footer-bar-links {
+                  justify-content: center;
+                }
+              }
+            </style>
+
+            <div class="footer-bar">
+
+            <div class="footer-bar-row">
+
+            <p class="footer-bar-item">
+              <span>&copy; <span id="footer-year"></span> Scott Labz, LLC. All rights reserved.</span>
             </p>
 
-            <p style="font-size: 0.85rem; opacity: 0.7; margin: 0 0 1.25rem;">
+            <p class="footer-bar-item">
+              Independent Analytics &amp; Digital Firm
+            </p>
+
+            <p class="footer-bar-item">
+              <a href="/markets/bloomington-normal-il" style="text-decoration: none; background: linear-gradient(90deg, #1e3a5f, #4c8bf5); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Bloomington-Normal, McLean County, Illinois, USA</a>
+            </p>
+
+            </div>
+
+            <div class="footer-bar-row">
+
+            <p class="footer-bar-item footer-bar-links">
               <a href="/security-trust" style="color: inherit; text-decoration: underline;">Security &amp; Trust</a>
-              <span style="margin: 0 0.5rem; opacity: 0.5;">-</span>
+              <span aria-hidden="true"></span>
               <a href="/legal" style="color: inherit; text-decoration: underline;">Legal &amp; Policies</a>
             </p>
 
-            <div id="footer-social-groups" style="
-              display:flex;
-              align-items:flex-start;
-              justify-content:center;
-              flex-wrap:wrap;
-              gap:2.5rem;
-              margin:0 auto;
-            ">
+            <div id="footer-social-groups" class="footer-bar-item">
 
               <ul class="icons" style="
                 display:flex;
                 align-items:center;
                 justify-content:center;
                 flex-wrap:wrap;
-                gap:1.25rem;
+                gap:0.6rem;
                 list-style:none;
                 padding:0;
                 margin:0;
@@ -353,6 +447,10 @@ class ScottFooter extends HTMLElement {
                 </li>
 
               </ul>
+
+            </div>
+
+            </div>
 
             </div>
 

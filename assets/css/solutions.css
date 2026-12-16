@@ -50,7 +50,7 @@
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: 3.5rem;
   align-items: center;
-  max-width: 1180px;
+  max-width: 1600px;
   margin: 0 auto;
   padding: 5rem 1.5rem 4rem;
 }
@@ -546,7 +546,7 @@ body:not(.is-preload) .sx-sector-list li {
 
 /* ---------- Shared section frame ---------- */
 .sx-section-inner {
-  max-width: 1180px;
+  max-width: 1600px;
   margin: 0 auto;
   padding: 5rem 1.5rem;
 }
@@ -559,11 +559,36 @@ body:not(.is-preload) .sx-sector-list li {
   color: var(--sx);
 }
 .sx-section-head {
-  max-width: 46rem;
+  max-width: 56rem;
   margin: 0 0 2.75rem;
 }
 .sx-section-head h2 {
   margin: 0 0 0.75rem;
+}
+/* Section titles: accent color with a short accent bar in front
+   (FAQ group titles first, sitewide 2026-12-16). Dark bands keep white
+   titles and use a light bar. */
+.sx-section-head h2,
+.sx-group-head h2,
+.sx-faq-group > h2,
+.sx-contact-steps h2 {
+  color: var(--sx);
+}
+.sx-section-head h2::before,
+.sx-group-head h2::before,
+.sx-faq-group > h2::before,
+.sx-contact-steps h2::before {
+  content: "";
+  /* A small bar chart: three bars rising left to right. */
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-right: 0.6rem;
+  background:
+    linear-gradient(var(--title-bar, var(--sx)), var(--title-bar, var(--sx))) 0 100% / 24% 40% no-repeat,
+    linear-gradient(var(--title-bar, var(--sx)), var(--title-bar, var(--sx))) 50% 100% / 24% 70% no-repeat,
+    linear-gradient(var(--title-bar, var(--sx)), var(--title-bar, var(--sx))) 100% 100% / 24% 100% no-repeat;
+  vertical-align: -0.05em;
 }
 .sx-section-head p {
   margin: 0;
@@ -677,6 +702,9 @@ body:not(.is-preload) .sx-sector-list li {
 .sx-process h2 {
   color: #ffffff;
 }
+.sx-process h2::before {
+  --title-bar: #93c5fd;
+}
 .sx-process .sx-section-head p {
   color: rgba(255, 255, 255, 0.75);
 }
@@ -770,7 +798,7 @@ body:not(.is-preload) .sx-sector-list li {
   background: #f5f7fb;
 }
 .sx-faq-list {
-  max-width: 52rem;
+  max-width: 64rem;
   border-top: 1px solid #dbe3ec;
 }
 .sx-faq-list details {
@@ -814,8 +842,28 @@ body:not(.is-preload) .sx-sector-list li {
   max-width: 46rem;
   color: #475569;
 }
+/* Hover and open states: a faint accent tint behind the row, and the
+   question takes the accent color (Scott, 2026-12-16). The side padding
+   keeps the text off the tint's edge. */
+.sx-faq-list details {
+  padding: 0 1rem;
+  transition: background-color 0.2s ease;
+}
+.sx-faq-list summary {
+  transition: color 0.2s ease;
+}
+.sx-faq-list details:hover {
+  background: color-mix(in srgb, var(--sx) 5%, transparent);
+}
+.sx-faq-list details:hover > summary,
+.sx-faq-list details[open] > summary {
+  color: var(--sx);
+}
+.sx-faq-list details[open] {
+  background: color-mix(in srgb, var(--sx) 9%, #fff);
+}
 .sx-faq-more {
-  max-width: 52rem;
+  max-width: 64rem;
   margin: 2rem 0 0;
   color: #475569;
 }
@@ -997,6 +1045,59 @@ body:not(.is-preload) .sx-sector-list li {
 }
 .sx-pillar:hover .sx-pillar-more i {
   transform: translateX(3px);
+}
+
+/* About's approach: each practice on its own row (Scott, 2026-12-16),
+   name on the left, the longer description and its three services in
+   the middle, the practice link on the right. The accent moves from the
+   top edge to the left edge. */
+.sx-pillars.is-rows {
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+.sx-pillars.is-rows .sx-pillar {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.75rem 2rem;
+  border-top: 1px solid #e2e8f0;
+  border-left: 5px solid var(--pillar);
+}
+.sx-pillars.is-rows .sx-pillar-name {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--pillar);
+}
+.sx-pillars.is-rows .sx-pillar-text {
+  display: block;
+  font-size: 0.95rem;
+}
+.sx-pillar-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+.sx-pillar-tags span {
+  padding: 0.3rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--pillar);
+  background: color-mix(in srgb, var(--pillar) 8%, #fff);
+  border: 1px solid color-mix(in srgb, var(--pillar) 22%, #fff);
+  border-radius: 999px;
+}
+.sx-pillars.is-rows .sx-pillar-more {
+  margin: 0;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .sx-pillars.is-rows .sx-pillar {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding: 1.4rem 1.4rem;
+  }
 }
 
 /* ---------- Services hub ---------- */
@@ -1348,6 +1449,51 @@ body:not(.is-preload) .sx-practice-row {
 .sx-badge p:last-child {
   margin-bottom: 0;
 }
+/* About's At a glance card ends with the credential logos (BBB seal,
+   Chamber member logo, D-U-N-S), each linked to the issuer, and a link
+   to the full Credentials page. They replaced About's separate
+   Credentials section, which repeated the card (Scott, 2026-12-16). The
+   BBB seal is the same two-panel sprite as .sx-badge-bbb, scaled to the
+   row's 72px height: one 160x72 panel shows, hover slides to the other. */
+.sx-glance-badges {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid #e2e8f0;
+}
+.sx-glance-badges a {
+  display: block;
+  border-bottom: 0;
+}
+.sx-glance-badges img {
+  display: block;
+  width: auto;
+  height: 72px;
+}
+.sx-glance-badges .sx-glance-bbb {
+  position: relative;
+  width: 160px;
+  height: 72px;
+  overflow: hidden;
+}
+.sx-glance-bbb img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 320px;
+  max-width: none;
+}
+.sx-glance-bbb:hover img,
+.sx-glance-bbb:focus-visible img {
+  left: -160px;
+}
+.sx-glance-more {
+  margin: 1rem 0 0;
+  text-align: center;
+}
 .sx-center-link {
   margin: 2rem 0 0;
   text-align: center;
@@ -1593,63 +1739,43 @@ body:not(.is-preload) .sx-turn {
   color: var(--group, #1e3a5f);
 }
 
-/* Credentials: large cards for verified standing, compact ones below. */
+/* Credentials: two large cards per row; the logo sits at the top of the
+   details, left-aligned, and the text runs the full card width. */
 .sx-cred-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem;
 }
-.sx-cred-grid.is-compact {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
-}
-.sx-cred-grid.is-four {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem;
-}
 .sx-cred {
   display: grid;
-  grid-template-columns: 8rem minmax(0, 1fr);
-  gap: 1.5rem;
-  align-items: center;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-items: start;
+  align-content: start;
   padding: 1.75rem;
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-left: 4px solid var(--cred, #1e3a5f);
   border-radius: 12px;
 }
-.sx-cred-grid.is-compact .sx-cred,
-.sx-cred-grid.is-four .sx-cred {
-  grid-template-columns: 1fr;
-  gap: 1rem;
-  align-items: start;
-  padding: 1.4rem;
-}
 .sx-cred-mark {
   display: flex;
   align-items: center;
-  justify-content: center;
-  min-height: 4.5rem;
-}
-.sx-cred-grid.is-compact .sx-cred-mark,
-.sx-cred-grid.is-four .sx-cred-mark {
   justify-content: flex-start;
-  min-height: 3.25rem;
+  height: 2.25rem;
 }
 .sx-cred-mark a {
   display: inline-flex;
   border-bottom: none;
 }
-.sx-cred-mark img {
+/* Direct logo images only, so the DesignRush widget's stars keep their size. */
+.sx-cred-mark > a > img {
   display: block;
   width: auto;
   max-width: 100%;
-  height: auto;
-  max-height: 4.5rem;
-}
-.sx-cred-grid.is-compact .sx-cred-mark img,
-.sx-cred-grid.is-four .sx-cred-mark img {
-  max-height: 2.6rem;
+  height: 2.25rem;
+  object-fit: contain;
+  object-position: left center;
 }
 .sx-cred-mark .icon {
   font-size: 3.5rem;
@@ -1784,29 +1910,26 @@ body:not(.is-preload) .sx-jump-list li {
   max-width: 46rem;
 }
 .sx-reasons {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 1rem;
-  max-width: 52rem;
+  max-width: 64rem;
   margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.sx-reasons li {
-  margin: 0;
-  padding: 1.25rem;
+  padding: 1.5rem 1.75rem 1.5rem 3rem;
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-top: 3px solid var(--sx);
   border-radius: 10px;
-  font-size: 0.92rem;
-  line-height: 1.5;
+  list-style: disc;
+}
+.sx-reasons li {
+  margin: 0;
+  padding: 0.35rem 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
   color: #475569;
 }
+.sx-reasons li::marker {
+  color: var(--sx);
+}
 .sx-reasons strong {
-  display: block;
-  margin: 0 0 0.35rem;
-  font-size: 1rem;
   color: #0f172a;
 }
 
@@ -2341,10 +2464,8 @@ body:not(.is-preload) .sx-suspects li.is-culprit {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
-  .sx-cred-grid,
-  .sx-cred-grid.is-compact,
-  .sx-cred-grid.is-four {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .sx-cred-grid {
+    grid-template-columns: 1fr;
   }
   .sx-contact {
     grid-template-columns: 1fr;
@@ -2412,17 +2533,8 @@ body:not(.is-preload) .sx-suspects li.is-culprit {
     grid-column: 1 / -1;
   }
   .sx-cred-grid,
-  .sx-cred-grid.is-compact,
-  .sx-cred-grid.is-four,
   .sx-stats {
     grid-template-columns: 1fr;
-  }
-  .sx-cred {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-  .sx-cred-mark {
-    justify-content: flex-start;
   }
   .sx-roster,
   .sx-case-grid {
@@ -2460,5 +2572,88 @@ body:not(.is-preload) .sx-suspects li.is-culprit {
   }
   .sx-chart .sx-flow {
     animation: none;
+  }
+}
+
+/* Section titles: a faint wash of the accent behind the title, fading out
+   to the right, to go with the bar in front. */
+.sx-section-head h2,
+.sx-group-head h2,
+.sx-faq-group > h2,
+.sx-contact-steps h2 {
+  padding: 0.3em 0.6em;
+  border-radius: 6px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--sx) 9%, transparent), transparent 60%);
+}
+.sx-process .sx-section-head h2 {
+  background: linear-gradient(90deg, rgba(147, 197, 253, 0.14), transparent 60%);
+}
+
+/* Statement with light diagonal stripes in the accent color that fade out
+   toward the middle, so the text sits on a clear center (About's "The
+   idea"). */
+.sx-statement.is-striped {
+  position: relative;
+  overflow: hidden;
+}
+.sx-statement.is-striped::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--sx) 14%, transparent) 0 2px,
+    transparent 2px 22px
+  );
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 38%, transparent 62%, #000 100%);
+  mask-image: linear-gradient(90deg, #000 0%, transparent 38%, transparent 62%, #000 100%);
+  pointer-events: none;
+}
+.sx-statement.is-striped .sx-section-inner {
+  position: relative;
+}
+
+/* About's "The idea" and "The principle" share one band split by a
+   slash (Scott, 2026-12-16): the idea on the light striped side, the
+   principle on a navy panel whose left edge slants. Stacks below 900px,
+   the slant then running across the band. */
+.sx-statement.is-duo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0f1c2e;
+  clip-path: polygon(56% 0, 100% 0, 100% 100%, 44% 100%);
+  pointer-events: none;
+}
+.sx-statement.is-duo .sx-section-inner {
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14%;
+  align-items: center;
+  max-width: 1600px;
+}
+.sx-statement.is-duo h2 {
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+}
+.sx-duo-half.is-dark .sx-kicker {
+  color: #93c5fd;
+}
+.sx-duo-half.is-dark h2 {
+  color: #ffffff;
+}
+.sx-duo-half.is-dark p {
+  color: rgba(255, 255, 255, 0.78);
+}
+.sx-duo-half.is-dark a {
+  color: #ffffff;
+}
+@media (max-width: 900px) {
+  .sx-statement.is-duo::after {
+    clip-path: polygon(0 54%, 100% 46%, 100% 100%, 0 100%);
+  }
+  .sx-statement.is-duo .sx-section-inner {
+    grid-template-columns: 1fr;
+    gap: 6rem;
   }
 }

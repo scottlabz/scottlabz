@@ -1562,7 +1562,7 @@ body.is-preload .banner.onload-image-fade-in .image img {
   -ms-flex-shrink: 1;
   flex-shrink: 1;
   width: 50%;
-  max-width: 900px;
+  max-width: 1300px;
   margin: 0 auto;
 }
 
@@ -2068,7 +2068,7 @@ body.is-preload .banner.onload-image-fade-in .image img {
   padding: 7rem 3.5rem 5rem 3.5rem;
   margin: 0 auto;
   max-width: 100%;
-  width: 64rem;
+  width: 94rem;
 }
 
 @media screen and (max-width: 1680px) {
@@ -2903,7 +2903,7 @@ body.is-preload .banner.onload-image-fade-in .image img {
 }
 
 .case-study-hero.banner.style1 .content {
-  max-width: 900px;
+  max-width: 1300px;
   padding: 2rem;
 }
 

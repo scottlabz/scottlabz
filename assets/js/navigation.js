@@ -167,7 +167,7 @@ class ScottNav extends HTMLElement {
           align-items: center;
           justify-content: center;
           gap: 10px;
-          max-width: 1200px;
+          max-width: 1600px;
           margin: 0 auto;
           padding: 0 16px;
         }

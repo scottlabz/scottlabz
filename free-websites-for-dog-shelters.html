@@ -229,7 +229,7 @@
         color: var(--s-ink);
       }
       .sh-wrap {
-        max-width: 1400px;
+        max-width: 1600px;
         margin: 0 auto;
         padding: 0 3rem;
       }
@@ -835,6 +835,22 @@
         margin: 0 0 1.1rem;
         max-width: 96ch;
         color: var(--s-muted);
+      }
+      /* Hover and open states: a faint brass tint behind the row
+         (Scott, 2026-12-16). */
+      .sh-faq details {
+        padding: 0 1rem;
+        transition: background-color 0.2s ease;
+      }
+      .sh-faq details:hover {
+        background: rgba(201, 154, 63, 0.08);
+      }
+      .sh-faq details[open] {
+        background: rgba(201, 154, 63, 0.14);
+      }
+      .sh-faq details:hover summary h3,
+      .sh-faq details[open] summary h3 {
+        color: var(--s-brass-text);
       }
 
       /* Program rules: dense reference text, so smaller and numbered */

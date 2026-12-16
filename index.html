@@ -158,7 +158,7 @@
         grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
         gap: 3.5rem;
         align-items: center;
-        max-width: 1180px;
+        max-width: 1600px;
         margin: 0 auto;
         padding: 4rem 1.5rem 3.5rem;
       }
@@ -446,7 +446,7 @@
         flex-wrap: wrap;
         align-items: center;
         gap: 1.25rem 2.5rem;
-        max-width: 1180px;
+        max-width: 1600px;
         margin: 0 auto;
         padding: 1.75rem 1.5rem;
       }
@@ -510,7 +510,7 @@
       }
       /* Shared section frame for the new sections. */
       .hx-section-inner {
-        max-width: 1180px;
+        max-width: 1600px;
         margin: 0 auto;
         padding: 5rem 1.5rem;
       }
@@ -523,11 +523,35 @@
         color: #2563eb;
       }
       .hx-section-head {
-        max-width: 46rem;
+        max-width: 56rem;
         margin: 0 0 2.75rem;
       }
       .hx-section-head h2 {
         margin: 0 0 0.75rem;
+        color: #2563eb;
+      }
+      /* Accent bar in front of section titles, as on the other pages. */
+      /* A faint wash behind the title, fading out to the right. */
+      .hx-section-head h2 {
+        padding: 0.3em 0.6em;
+        border-radius: 6px;
+        background: linear-gradient(90deg, rgba(37, 99, 235, 0.09), transparent 60%);
+      }
+      .hx-process .hx-section-head h2 {
+        background: linear-gradient(90deg, rgba(147, 197, 253, 0.14), transparent 60%);
+      }
+      .hx-section-head h2::before {
+        content: "";
+        /* A small bar chart: three bars rising left to right. */
+        display: inline-block;
+        width: 0.85em;
+        height: 0.85em;
+        margin-right: 0.6rem;
+        background:
+          linear-gradient(var(--title-bar, #2563eb), var(--title-bar, #2563eb)) 0 100% / 24% 40% no-repeat,
+          linear-gradient(var(--title-bar, #2563eb), var(--title-bar, #2563eb)) 50% 100% / 24% 70% no-repeat,
+          linear-gradient(var(--title-bar, #2563eb), var(--title-bar, #2563eb)) 100% 100% / 24% 100% no-repeat;
+        vertical-align: -0.05em;
       }
       .hx-section-head p {
         margin: 0;
@@ -629,6 +653,9 @@
       }
       .hx-process h2 {
         color: #ffffff;
+      }
+      .hx-process h2::before {
+        --title-bar: #93c5fd;
       }
       .hx-process .hx-section-head p {
         color: rgba(255, 255, 255, 0.75);
@@ -850,7 +877,7 @@
         background: #ffffff;
       }
       .home-grant-inner {
-        max-width: 1180px;
+        max-width: 1600px;
         margin: 0 auto;
         padding: 5rem 1.5rem;
       }
@@ -1464,7 +1491,7 @@
         <section class="wrapper style1 align-center home-cta">
           <div class="inner">
             <h2>Ready to see what your data is telling you?</h2>
-            <p>Start with a 15 to 30 minute conversation about your goals and a practical first step.</p>
+            <p>Get in touch to talk through your goals.</p>
             <ul class="actions special">
               <li>
                 <a href="/contact" class="button big wide alt">Start a Conversation</a>

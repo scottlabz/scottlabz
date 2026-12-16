@@ -51,7 +51,10 @@ case-studies  hub: case-studies.html
     CollectionPage ItemList lists those client pages. Each client's
     deep-dive cards (cs-order within that client) fill the CS-CARDS
     region on that client's page, with root-absolute links and <h4> card
-    titles.
+    titles. If the client's folder also has deep-dives.html (a page
+    showing all of that client's deep dives, e.g.
+    /case-studies/hawkeye-fan-shop/deep-dives), its CS-CARDS region gets
+    the same cards with <h3> titles. That file needs no cs-* tags.
     Deep-dive category keys, labels and colors come from CS_CATEGORIES
     below (the deep dives have no filter bar). Image ?v= hashes match
     cache_bust.py so the two scripts never undo each other. Clients that don't have a
@@ -399,14 +402,25 @@ def cs_build(meta: dict, path: Path, ctx: dict, errors: list[str]) -> dict | Non
     return note
 
 
-def cs_render_client(n: dict) -> str:
+def cs_render_client(n: dict, deep_count: int = 0) -> str:
     """One client showcase card on the hub. cs-button-class (e.g.
     hawkeye) sets both the branded button and the card's is-<class>
-    accent; cs-button-text becomes the button's accessible name."""
+    accent; cs-button-text becomes the button's accessible name. A client
+    with a deep-dives.html page in its folder also gets a link to it,
+    naming how many deep dives it holds (deep_count)."""
     logo = f'{n["logo"]}?v={asset_version(n["logo"])}'
     brand = n["button_class"]
     card = " ".join(c for c in ("cs-showcase-card", f"is-{brand}" if brand else "") if c)
     button = " ".join(c for c in ("button wide", brand) if c)
+    more = ""
+    if deep_count and (ROOT / "case-studies" / n["slug"] / "deep-dives.html").is_file():
+        more = (f'                    <a href="case-studies/{attr(n["slug"])}/deep-dives" class="cs-showcase-more">'
+                f'See all {deep_count} deep dives<i class="fas fa-arrow-right" aria-hidden="true"></i></a>\n')
+    view = f'<a href="case-studies/{attr(n["slug"])}" class="{attr(button)}" aria-label="{attr(n["button_text"])}">View Case Study</a>\n'
+    # With a deep-dives link, the button and link share a box so the link
+    # centers under the button.
+    actions = (f'                  <div class="cs-showcase-actions">\n                    {view}{more}                  </div>\n'
+               if more else f'                  {view}')
     return (
         f'              <article class="{attr(card)}">\n'
         f'                <div class="cs-showcase-logo">\n'
@@ -421,7 +435,7 @@ def cs_render_client(n: dict) -> str:
         f'                  <h2 class="cs-showcase-name">{text(n["title"])}</h2>\n'
         f'                  <p class="cs-showcase-caption">{text(n["caption"])}</p>\n'
         f'                  <p class="cs-showcase-summary">{text(n["summary"])}</p>\n'
-        f'                  <a href="case-studies/{attr(n["slug"])}" class="{attr(button)}" aria-label="{attr(n["button_text"])}">View Case Study</a>\n'
+        f'{actions}'
         f'                </div>\n'
         f'              </article>\n'
     )
@@ -450,7 +464,7 @@ def cs_render_card(n: dict, ctx: dict, root: str = "", title_tag: str = "h3") ->
         f'                  <img\n'
         f'                    src="{small_v}"\n'
         f'                    srcset="{small_v} 480w, {large_v} 960w"\n'
-        f'                    sizes="(max-width: 600px) 100vw, (orientation: portrait) 50vw, 25vw"\n'
+        f'                    sizes="(max-width: 736px) 100vw, 600px"\n'
         f'                    width="480"\n'
         f'                    height="270"\n'
         f'                    alt="{attr(n["image_alt"])}"\n'
@@ -486,7 +500,8 @@ def generate_case_studies(name: str, cfg: dict) -> tuple[list[tuple[Path, str]],
     # Client pages at the top level, deep dives one folder down.
     pages = sorted((ROOT / cfg["dir"]).glob("*.html")) + sorted((ROOT / cfg["dir"]).glob("*/*.html"))
     for path in pages:
-        if path.name in SKIP_FILES:
+        # deep-dives.html is a client's showcase of its deep dives, not a case study.
+        if path.name in SKIP_FILES or path.name == "deep-dives.html":
             continue
         rel = path.relative_to(ROOT).as_posix()
         head = path.read_text(encoding="utf-8").split("</head>", 1)[0]
@@ -517,7 +532,7 @@ def generate_case_studies(name: str, cfg: dict) -> tuple[list[tuple[Path, str]],
     if errors:
         raise SectionError("\n  - ".join([f"{name}: {len(errors)} problem(s)"] + errors))
 
-    new_hub = replace_region(hub_html, "CS-CLIENTS", "".join(cs_render_client(n) for n in clients), cfg["hub"], indent="              ")
+    new_hub = replace_region(hub_html, "CS-CLIENTS", "".join(cs_render_client(n, sum(1 for d in deep if d["client"] == n["slug"])) for n in clients), cfg["hub"], indent="              ")
 
     m = CS_ITEMS_RE.search(new_hub)
     if not m or len(CS_ITEMS_RE.findall(new_hub)) != 1:
@@ -547,6 +562,15 @@ def generate_case_studies(name: str, cfg: dict) -> tuple[list[tuple[Path, str]],
         new_page = replace_region(page, "CS-CARDS", cards, rel_page)
         if new_page != page:
             out.append((page_path, new_page))
+        # A client folder may also hold deep-dives.html, a page showing all of them.
+        show_rel = f"case-studies/{client}/deep-dives.html"
+        show_path = ROOT / show_rel
+        if show_path.is_file():
+            show = show_path.read_text(encoding="utf-8")
+            show_cards = "".join(cs_render_card(n, ctx, root="/", title_tag="h3") for n in deep if n["client"] == client)
+            new_show = replace_region(show, "CS-CARDS", show_cards, show_rel)
+            if new_show != show:
+                out.append((show_path, new_show))
     return out, len(ordered)
 
 
