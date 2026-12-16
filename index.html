@@ -837,6 +837,31 @@
       #fourth .gallery article + article {
         border-left: 3px solid #000000;
       }
+      /* Client work: light diagonal stripes behind the heading that fade
+         out toward the middle, like About's idea band (Scott, 2026-12-16).
+         The gallery's opaque tiles sit over them. */
+      #fourth {
+        position: relative;
+      }
+      #fourth::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          135deg,
+          rgba(37, 99, 235, 0.14) 0 2px,
+          transparent 2px 22px
+        );
+        -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 38%, transparent 62%, #000 100%);
+        mask-image: linear-gradient(90deg, #000 0%, transparent 38%, transparent 62%, #000 100%);
+        pointer-events: none;
+      }
+      #fourth > * {
+        position: relative;
+      }
+      #fourth .gallery {
+        background: #ffffff;
+      }
       /* Closing call to action: a deep navy band that continues straight
          out of the dark storefront photos in the gallery above, so the two
          read as one closing section, then hands off to the white footer. */
@@ -878,7 +903,7 @@
       }
       /* The grant and the dog shelter program share one full-width band,
          split by a slash (Scott, 2026-12-16): the grant on the light side,
-         the shelter program on the shelter page's paper color and brass. On the homepage this replaced
+         the shelter program on the shelter page's navy chain link and brass. On the homepage this replaced
          the grant's two site frames and its rounded card. */
       section.home-grant {
         position: relative;
@@ -887,13 +912,16 @@
           radial-gradient(circle at 20% 30%, rgba(76, 139, 245, 0.1), transparent 45%),
           linear-gradient(135deg, #f3f7fd 0%, #ffffff 60%);
       }
-      /* The shelter side uses the shelter page's warm paper; the slash is
-         a navy line, the closing band's color below it. */
+      /* The shelter side uses the shelter page's navy chain-link hero; the
+         slash is a navy line, the closing band's color below it. */
       section.home-grant::before,
       section.home-grant::after {
         content: "";
         position: absolute;
-        inset: 0;
+        /* Past the edges by 2px (the section clips them), so no light
+           hairline shows at the top or bottom when the section lands on
+           a fractional pixel. */
+        inset: -2px 0;
         pointer-events: none;
       }
       section.home-grant::before {
@@ -901,9 +929,9 @@
         clip-path: polygon(53.6% 0, 100% 0, 100% 100%, 45.6% 100%);
       }
       section.home-grant::after {
-        background-color: #faf6ee;
-        /* The shelter page's chain-link lattice, in brass. */
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M0 22 22 0l22 22-22 22z' fill='none' stroke='%23a0762a' stroke-opacity='.16' stroke-width='1.5'/%3E%3C/svg%3E");
+        /* The shelter page's hero: chain-link lattice on deep navy. */
+        background-color: #11243c;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M0 22 22 0l22 22-22 22z' fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1.5'/%3E%3C/svg%3E");
         clip-path: polygon(54% 0, 100% 0, 100% 100%, 46% 100%);
       }
       section.home-grant .grant-hero {
@@ -929,22 +957,50 @@
         margin-bottom: 0.85rem;
       }
       section.home-grant .home-shelter h2 {
-        background: linear-gradient(90deg, #85601a, #c99a3f);
+        background: linear-gradient(90deg, #ffffff, #e4c67e);
         -webkit-background-clip: text;
         background-clip: text;
       }
+      section.home-grant .home-shelter .grant-status {
+        color: #e4c67e;
+      }
+      section.home-grant .home-shelter .grant-status::before {
+        background: #e4c67e;
+        box-shadow: 0 0 0 4px rgba(228, 198, 126, 0.22);
+      }
       section.home-grant .home-shelter .grant-lede {
-        color: #4a5a6e;
+        color: rgba(255, 255, 255, 0.8);
       }
+      /* The shelter page's gold buttons (.sh-cta and .sh-quiet there). */
       section.home-grant .home-shelter .grant-actions .button.primary {
-        background: #85601a !important;
-        color: #ffffff !important;
-      }
-      section.home-grant .home-shelter .grant-actions a.grant-quiet {
-        color: #85601a;
+        height: auto;
+        padding: 0.95rem 1.75rem;
+        border-radius: 8px;
+        background: linear-gradient(180deg, #ecd08a 0%, #cba352 100%) !important;
+        box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.28),
+          0 8px 20px rgba(0, 0, 0, 0.28) !important;
+        color: #1b1405 !important;
+        font-size: 1.02rem;
+        font-weight: 400;
+        line-height: 1.3;
+        letter-spacing: normal;
+        text-transform: none;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
       }
       section.home-grant .home-shelter .grant-actions .button.primary:hover {
-        background: #6d4e14 !important;
+        transform: translateY(-2px);
+        box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.4),
+          0 12px 26px rgba(0, 0, 0, 0.34) !important;
+      }
+      section.home-grant .home-shelter .grant-actions a.grant-quiet {
+        color: #ffffff;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+      }
+      section.home-grant .home-shelter .grant-note {
+        color: rgba(255, 255, 255, 0.6);
       }
       @media screen and (max-width: 860px) {
         section.home-grant::before {
