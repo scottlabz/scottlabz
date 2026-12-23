@@ -275,9 +275,7 @@ section.home-grant.is-compact {
 section.home-grant.is-cards {
   border-top: 3px solid #1e3a5f;
   border-bottom: 0;
-  background:
-    repeating-linear-gradient(45deg, rgba(30, 58, 95, 0.05) 0 2px, transparent 2px 14px),
-    linear-gradient(180deg, #f3f7fd 0%, #eef3fa 100%);
+  background: linear-gradient(180deg, #f3f7fd 0%, #eef3fa 100%);
 }
 section.home-grant.is-cards::before,
 section.home-grant.is-cards::after {
