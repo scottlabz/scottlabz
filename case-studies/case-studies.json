@@ -1,5 +1,5 @@
 {
-  "count": 14,
+  "count": 15,
   "notes": [
     {
       "slug": "hawkeye-fan-shop",
@@ -126,6 +126,24 @@
       "logo_alt": "Abracalytics logo, a magic wand over a top hat holding a rising bar chart, above the wordmark",
       "button_class": "abracalytics",
       "button_text": "View Abracalytics Case Study"
+    },
+    {
+      "slug": "wedding5000",
+      "path": "wedding5000",
+      "client": null,
+      "file": "wedding5000.html",
+      "url": "https://scottlabz.com/case-studies/wedding5000",
+      "type": "client",
+      "order": 8,
+      "title": "Wedding 5000",
+      "summary": "How a Chicago wedding marketplace got four marketing pages added to its live app, launched on deadline with no changes to the app and no platform credits spent.",
+      "caption": "Wedding planning marketplace, Chicago",
+      "logo": "images/wedding5000-logo.webp",
+      "logo_width": "873",
+      "logo_height": "727",
+      "logo_alt": "Wedding 5000 logo, a gold script W with a rose, tiara and veil, above the wordmark",
+      "button_class": "wedding5000",
+      "button_text": "View Wedding 5000 Case Study"
     },
     {
       "slug": "digital-analytics-implementation",

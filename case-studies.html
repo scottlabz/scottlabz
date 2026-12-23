@@ -151,6 +151,11 @@
                   "@type": "ListItem",
                   "position": 7,
                   "url": "https://scottlabz.com/case-studies/abracalytics"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 8,
+                  "url": "https://scottlabz.com/case-studies/wedding5000"
                 }
               ]
             }
@@ -218,9 +223,9 @@
         margin: 0;
       }
 
-      /* Client showcase: one full-width row per client - a large logo
-         panel beside the details - stacking on narrow screens. New
-         clients just add rows. */
+      /* Client showcase: two cards per row (Scott, 2026-12-23), each a
+         logo panel above the details; one per row on narrow screens.
+         New clients just add cards. */
       .cs-showcase {
         max-width: 1600px;
         margin: 0 auto;
@@ -229,13 +234,14 @@
 
       .cs-showcase-grid {
         display: grid;
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 2rem;
       }
 
       .cs-showcase-card {
         display: grid;
-        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
         overflow: hidden;
         background: #ffffff;
         border: 1px solid rgba(0, 0, 0, 0.12);
@@ -258,7 +264,7 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        align-self: flex-start;
+        align-self: center;
         width: 100%;
         max-width: 480px;
       }
@@ -322,6 +328,11 @@
         --brand: #6b3fd0;
       }
 
+      /* The plum of the Wedding 5000 site. */
+      .cs-showcase-card.is-wedding5000 {
+        --brand: #6d2e46;
+      }
+
       /* Logos stay large: each shows at its file's own size, scaled
          down only when the panel is narrower (Hawkeye is near-square,
          the others are wide wordmarks, so a shared height would make
@@ -330,12 +341,14 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        min-height: 300px;
+        /* One height for every panel, so the text in each row of two
+           cards starts on the same line. */
+        height: 340px;
         padding: 2.5rem;
         /* White, not a tint: the Hawkeye logo file has a white edge that
            shows as a halo on any colored panel. */
         background: #ffffff;
-        border-right: 1px solid rgba(0, 0, 0, 0.08);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
       }
 
       .cs-showcase-logo img {
@@ -343,6 +356,8 @@
         width: auto;
         height: auto;
         max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
       }
 
       /* Abracalytics is a stacked mark, much taller than the wordmarks,
@@ -353,23 +368,26 @@
         width: 360px;
       }
 
+      /* Wedding 5000 is a stacked mark too; same cap as Abracalytics. */
+      .cs-showcase-card.is-wedding5000 .cs-showcase-logo img {
+        width: 300px;
+      }
+
       .cs-showcase-body {
         display: flex;
         flex-direction: column;
-        justify-content: center;
+        justify-content: flex-start;
         padding: 2rem 2.25rem;
       }
 
       @media screen and (max-width: 860px) {
-        .cs-showcase-card {
+        .cs-showcase-grid {
           grid-template-columns: 1fr;
         }
 
         .cs-showcase-logo {
-          min-height: 0;
+          height: 260px;
           padding: 2rem 1.5rem;
-          border-right: 0;
-          border-bottom: 1px solid rgba(0, 0, 0, 0.06);
         }
 
         .cs-showcase-body {
@@ -414,18 +432,16 @@
         color: #555555;
       }
 
-      /* Stacked cards: the button (and its label) center in the card
-         like the logo above, instead of hugging the left edge. Kept
-         after the base rules above so their margin: 0 doesn't win.
-         width: 100% keeps auto margins from shrinking the button to
-         its text; the 20rem cap still applies. */
-      @media screen and (max-width: 860px) {
-        .cs-showcase-body .button,
-        .cs-showcase-soon {
-          width: 100%;
-          margin-left: auto;
-          margin-right: auto;
-        }
+      /* The button (and its label) center in the card like the logo
+         above, at every width (Scott, 2026-12-23). Kept after the base
+         rules above so their margin: 0 doesn't win. width: 100% keeps
+         auto margins from shrinking the button to its text; the 20rem
+         cap still applies. */
+      .cs-showcase-body .button,
+      .cs-showcase-soon {
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
       }
 
       .button.hawkeye {
@@ -529,6 +545,24 @@
          ring. */
       .button.abracalytics:hover {
         background-color: #1d2473;
+        box-shadow:
+          inset 0 0 0 4px #ffffff,
+          0 6px 14px rgba(0, 0, 0, 0.3);
+        color: #ffffff !important;
+      }
+
+      /* Wedding 5000: its site's plum at rest, its gold on hover, both
+         with the white ring. */
+      .button.wedding5000 {
+        background-color: #6d2e46;
+        box-shadow:
+          inset 0 0 0 4px #ffffff,
+          0 6px 14px rgba(0, 0, 0, 0.3);
+        color: #ffffff !important;
+      }
+
+      .button.wedding5000:hover {
+        background-color: #6b4e00;
         box-shadow:
           inset 0 0 0 4px #ffffff,
           0 6px 14px rgba(0, 0, 0, 0.3);
@@ -716,6 +750,22 @@
                   <p class="cs-showcase-caption">Enterprise analytics, without the smoke and mirrors</p>
                   <p class="cs-showcase-summary">How an enterprise analytics consultancy got a site built around how enterprise buyers judge a vendor: fast, secure, measured and focused on one clear pitch.</p>
                   <a href="case-studies/abracalytics" class="button wide abracalytics" aria-label="View Abracalytics Case Study">View Case Study</a>
+                </div>
+              </article>
+              <article class="cs-showcase-card is-wedding5000">
+                <div class="cs-showcase-logo">
+                  <img
+                    src="images/wedding5000-logo.webp?v=3b30bf0e27"
+                    width="873"
+                    height="727"
+                    alt="Wedding 5000 logo, a gold script W with a rose, tiara and veil, above the wordmark"
+                    loading="lazy" />
+                </div>
+                <div class="cs-showcase-body">
+                  <h2 class="cs-showcase-name">Wedding 5000</h2>
+                  <p class="cs-showcase-caption">Wedding planning marketplace, Chicago</p>
+                  <p class="cs-showcase-summary">How a Chicago wedding marketplace got four marketing pages added to its live app, launched on deadline with no changes to the app and no platform credits spent.</p>
+                  <a href="case-studies/wedding5000" class="button wide wedding5000" aria-label="View Wedding 5000 Case Study">View Case Study</a>
                 </div>
               </article>
               <!-- CS-CLIENTS:END -->
