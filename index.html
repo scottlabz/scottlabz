@@ -863,6 +863,49 @@
       #fourth .gallery {
         background: #ffffff;
       }
+      /* Client work grid (Scott, 2026-12-23): above phone width the 8
+         client tiles are a static grid, 4 per row (2 below 981px), with
+         3px black lines between tiles; phones keep the swipe row. Tiles
+         stay at their scroller size (360x250) or smaller. */
+      @media screen and (min-width: 737px) {
+        #fourth .gallery {
+          border: 0;
+          background: transparent;
+          padding: 0 1.5rem 6rem;
+        }
+        #fourth .gallery > .forward,
+        #fourth .gallery > .backward {
+          display: none;
+        }
+        #fourth .gallery > .inner {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 360px));
+          gap: 3px;
+          width: fit-content;
+          max-width: 100%;
+          margin: 0 auto;
+          border: 3px solid #000000;
+          background: #000000;
+          overflow: hidden !important;
+        }
+        #fourth .gallery article {
+          max-width: none;
+          background: #ffffff;
+        }
+        #fourth .gallery article + article {
+          border-left: 0;
+        }
+        #fourth .gallery.style2 article img.image {
+          width: 100%;
+          height: auto;
+          aspect-ratio: 36 / 25;
+        }
+      }
+      @media screen and (min-width: 737px) and (max-width: 980px) {
+        #fourth .gallery > .inner {
+          grid-template-columns: repeat(2, minmax(0, 360px));
+        }
+      }
       /* Closing call to action: a deep navy band that continues straight
          out of the dark storefront photos in the gallery above, so the two
          read as one closing section, then hands off to the white footer. */
@@ -870,6 +913,13 @@
         background:
           radial-gradient(circle at 85% 20%, rgba(76, 139, 245, 0.28), transparent 55%),
           linear-gradient(180deg, #16294a 0%, #1e3a5f 100%);
+      }
+      /* Homepage only: no white rule or shadow between the closing band
+         and the footer (Scott, 2026-12-23). Both come from footer.js, so
+         the extra "body" outranks its selector. */
+      body scott-footer > footer {
+        border-top: 0;
+        box-shadow: none;
       }
       .home-cta h2 {
         color: #ffffff;
@@ -1219,54 +1269,6 @@
                     <a href="/case-studies/wedding5000" aria-label="Read the case study: Wedding 5000"><span class="button small primary">View Case Study<i class="fas fa-arrow-right" aria-hidden="true"></i></span></a>
                   </li>
                 </ul>
-              </div>
-            </article>
-            <article>
-              <img
-                src="images/gallery/thumbs/03.webp?v=8cd5dbae38"
-                width="309"
-                height="250"
-                class="image"
-                alt="Retail systems connecting online and in-store data into one record"
-                loading="lazy" />
-              <div class="caption">
-                <h3>Retail Systems</h3>
-                <p>
-                  One system of record, online and in-store.
-                  <a href="/case-studies/hawkeye-fan-shop/analytics-dashboard-reporting" aria-label="Read the case study: Connected Reporting">Read the case study</a>.
-                </p>
-              </div>
-            </article>
-            <article>
-              <img
-                src="images/gallery/thumbs/06.webp?v=88035024ad"
-                width="309"
-                height="250"
-                class="image"
-                alt="Point-of-sale checkout systems tuned to keep gameday lines moving"
-                loading="lazy" />
-              <div class="caption">
-                <h3>Fast Checkout</h3>
-                <p>
-                  Checkout kept fast when gameday traffic peaks.
-                  <a href="/case-studies/hawkeye-fan-shop/website-performance-optimization" aria-label="Read the case study: Website Performance &amp; Security">Read the case study</a>.
-                </p>
-              </div>
-            </article>
-            <article>
-              <img
-                src="images/gallery/thumbs/10.webp?v=f98c7c00d2"
-                width="309"
-                height="250"
-                class="image"
-                alt="A local retail shop running on enterprise-grade tools scaled to a small-shop budget"
-                loading="lazy" />
-              <div class="caption">
-                <h3>Local Business</h3>
-                <p>
-                  Enterprise tools, small-shop budget.
-                  <a href="/case-studies/the-black-and-gold-shop" aria-label="Read the case study: The Black &amp; Gold Shop">Read the case study</a>.
-                </p>
               </div>
             </article>
           </div>

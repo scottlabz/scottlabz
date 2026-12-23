@@ -273,10 +273,10 @@ section.home-grant.is-compact {
    with a navy top bar; the shelter card is plain deep navy with gold,
    and a gold top bar. */
 section.home-grant.is-cards {
-  border-top: 0;
+  border-top: 3px solid #1e3a5f;
   border-bottom: 0;
   background:
-    repeating-linear-gradient(135deg, rgba(30, 58, 95, 0.05) 0 2px, transparent 2px 14px),
+    repeating-linear-gradient(45deg, rgba(30, 58, 95, 0.05) 0 2px, transparent 2px 14px),
     linear-gradient(180deg, #f3f7fd 0%, #eef3fa 100%);
 }
 section.home-grant.is-cards::before,
