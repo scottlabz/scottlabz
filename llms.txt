@@ -33,6 +33,7 @@ Published writing is Field Notes (incident write-ups) and Insights (principles),
 - [Contact](https://scottlabz.com/contact): Start a project conversation
 - [System Status](https://scottlabz.com/status): Live availability, 90-day uptime history, and response times for the sites Scott Labz runs and supports
 - [Website Grant](https://scottlabz.com/website-grant): Two independently owned Illinois businesses a year receive a new website at no cost, selected by application review; applications close March 31 each year
+- [Free Websites for Dog Shelters](https://scottlabz.com/free-websites-for-dog-shelters): Registered 501(c)(3) dog shelters can apply any time for a website designed, built, and launched at no cost
 
 ## Writing
 
