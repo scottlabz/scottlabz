@@ -51,9 +51,9 @@ section.home-grant::before {
   clip-path: polygon(53.6% 0, 100% 0, 100% 100%, 45.6% 100%);
 }
 section.home-grant::after {
-  /* The shelter page's hero: chain-link lattice on deep navy. */
+  /* Plain deep navy (Scott, 2026-12-24; the chain-link lattice from the
+     shelter page's hero was removed). */
   background-color: #11243c;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M0 22 22 0l22 22-22 22z' fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1.5'/%3E%3C/svg%3E");
   clip-path: polygon(54% 0, 100% 0, 100% 100%, 46% 100%);
 }
 section.home-grant .grant-hero {
@@ -231,11 +231,12 @@ section.home-grant .home-shelter .grant-note {
 
 /* Short version (.is-compact) for /web-digital and the market pages
    (Scott, 2026-12-16): about half the height, one-sentence ledes and no
-   notes in the markup, and the top and bottom rules in the page's accent
-   color (--sx from the page's <main>). The homepage and contact page keep
-   the full band. */
+   notes in the markup. Its top and bottom edges are soft 1px hairlines
+   that blend into the page (Scott, 2026-12-24; they were 3px rules in
+   the page's accent color). Only the homepage keeps the full band. */
 section.home-grant.is-compact {
-  border-color: var(--sx, #1e3a5f);
+  border-top: 1px solid #dbe3ec;
+  border-bottom: 1px solid #dbe3ec;
 }
 .home-grant.is-compact .home-grant-inner {
   padding-top: 3rem;
@@ -316,5 +317,27 @@ section.home-grant.is-cards h2 {
   }
   section.home-grant.is-cards h2 {
     font-size: 2.1rem;
+  }
+}
+
+/* Short two-card version (.is-cards.is-compact) on the other pages that
+   show the band (Scott, 2026-12-24): the homepage's two cards, smaller,
+   on the same light band with the compact band's soft hairlines. */
+section.home-grant.is-cards.is-compact {
+  border-top: 1px solid #dbe3ec;
+  border-bottom: 1px solid #dbe3ec;
+}
+section.home-grant.is-cards.is-compact .grant-hero > div {
+  padding: 2.25rem 2.5rem 2.25rem;
+}
+section.home-grant.is-cards.is-compact h2 {
+  font-size: 2.2rem;
+}
+@media screen and (max-width: 736px) {
+  section.home-grant.is-cards.is-compact .grant-hero > div {
+    padding: 1.75rem 1.5rem;
+  }
+  section.home-grant.is-cards.is-compact h2 {
+    font-size: 1.8rem;
   }
 }

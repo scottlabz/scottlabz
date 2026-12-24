@@ -135,6 +135,68 @@
     <meta name="twitter:image" content="https://scottlabz.com/images/og-share.png" />
 
     <style>
+      /* In the Client's Words: a light blush card with a gold top bar,
+         plum text, a large gold quote mark and the name in plum (the
+         client's colors; Scott, 2026-12-24). The long selector beats cta-band.css's rule that
+         opens up the sections on client pages. */
+      main.is-case-study .hero-box + .case-section ~ .case-section.cs-quote:not(.cs-explore):not(.is-full) {
+        position: relative;
+        padding: 2.75rem 3.5rem 3rem;
+        border-top: 6px solid #d9a400;
+        border-radius: 14px;
+        border-left: 1px solid #ecd3cb;
+        border-right: 1px solid #ecd3cb;
+        border-bottom: 1px solid #ecd3cb;
+        background: linear-gradient(135deg, #fbf3ef 0%, #f1dcd6 100%);
+        box-shadow: 0 14px 32px rgba(109, 46, 70, 0.12);
+        color: #4f1f33;
+      }
+      .case-section.cs-quote > h3 {
+        --title-bar: #6d2e46;
+        color: #6d2e46;
+        background: linear-gradient(90deg, rgba(109, 46, 70, 0.1), transparent 60%);
+      }
+      .case-section.cs-quote blockquote {
+        position: relative;
+        margin: 1.5rem 0 0;
+        padding: 0 0 0 4.5rem;
+        border: 0;
+        color: #4f1f33;
+        font-size: 1.6rem;
+        line-height: 1.5;
+      }
+      .case-section.cs-quote blockquote::before {
+        content: "\201C";
+        position: absolute;
+        top: -1.4rem;
+        left: 0;
+        color: #d9a400;
+        font-family: Georgia, serif;
+        font-size: 6rem;
+        font-style: normal;
+        line-height: 1;
+      }
+      .case-section.cs-quote blockquote strong {
+        display: inline-block;
+        margin-top: 1rem;
+        color: #6d2e46;
+        font-size: 1rem;
+        font-style: normal;
+        letter-spacing: 0.02em;
+      }
+      @media screen and (max-width: 736px) {
+        main.is-case-study .hero-box + .case-section ~ .case-section.cs-quote:not(.cs-explore):not(.is-full) {
+          padding: 2rem 1.5rem 2.25rem;
+        }
+        .case-section.cs-quote blockquote {
+          padding-left: 3rem;
+          font-size: 1.25rem;
+        }
+        .case-section.cs-quote blockquote::before {
+          font-size: 4.5rem;
+          top: -1rem;
+        }
+      }
       /* The Approach as numbered steps: a plum number disc beside each
          step, joined by a thin gold line (the client's colors). */
       .cs-steps {
@@ -497,7 +559,7 @@
             </p>
           </div>
 
-          <div class="case-section">
+          <div class="case-section cs-quote">
             <h3>In the Client's Words</h3>
 
             <blockquote>

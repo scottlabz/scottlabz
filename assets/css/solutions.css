@@ -1706,22 +1706,111 @@ body:not(.is-preload) .sx-turn {
   text-transform: uppercase;
   color: var(--group, #1e3a5f);
 }
-.sx-roster-group ul {
+/* Founder page: the link to /clients as a light blue banner under the
+   roster cards: the 280+ figure, a short heading and line, and a navy
+   button (Scott, 2026-12-24, replacing a long text link; light, not
+   navy, so it stands apart from the navy closing band below it). */
+.sx-roster-cta {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 2.5rem;
+  margin: 2rem 0 0;
+  padding: 2rem 2.5rem;
+  border: 1px solid #d5e1f3;
+  border-left: 6px solid #2563eb;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f3f7fd 0%, #e6eefb 100%);
+  color: #1e3a5f;
+}
+.sx-roster-cta-stat {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  flex-direction: column;
+  margin: 0;
+  padding-right: 2.5rem;
+  border-right: 1px solid #c7d6ee;
+  line-height: 1;
+}
+.sx-roster-cta-stat strong {
+  color: #2563eb;
+  font-size: 3.5rem;
+  font-weight: 700;
+}
+.sx-roster-cta-stat span {
+  margin-top: 0.4rem;
+  color: #1e3a5f;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.sx-roster-cta-text h3 {
+  margin: 0 0 0.35rem;
+  color: #1e3a5f;
+  font-size: 1.4rem;
+}
+.sx-roster-cta-text p {
+  margin: 0;
+  color: #334155;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+.sx-roster-cta .button.sx-roster-cta-btn {
+  margin: 0;
+  background: #1e3a5f;
+  border-color: #1e3a5f;
+  /* main.css sets button text with !important. */
+  color: #ffffff !important;
+  white-space: nowrap;
+}
+.sx-roster-cta .button.sx-roster-cta-btn:hover,
+.sx-roster-cta .button.sx-roster-cta-btn:focus-visible {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff !important;
+}
+.sx-roster-cta .button.sx-roster-cta-btn i {
+  margin-left: 0.5rem;
+}
+@media screen and (max-width: 860px) {
+  .sx-roster-cta {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+  }
+  .sx-roster-cta-stat {
+    align-items: center;
+    padding: 0 0 1.25rem;
+    border-right: 0;
+    border-bottom: 1px solid #c7d6ee;
+  }
+  .sx-roster-cta .button.sx-roster-cta-btn {
+    justify-self: center;
+  }
+}
+/* Names as a ruled list, one per line, like a credits list (Scott,
+   2026-12-24; they were pills, which read as clickable tags). */
+.sx-roster-group ul {
   margin: 0;
   padding: 0;
   list-style: none;
+  border-bottom: 1px solid #e2e8f0;
 }
 .sx-roster-group li {
   margin: 0;
-  padding: 0.4rem 0.8rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 999px;
-  font-size: 0.88rem;
-  background: #f8fafc;
+  padding: 0.6rem 0;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.95rem;
+  line-height: 1.45;
   color: #0f172a;
+}
+/* A "Partner since" note sits on its own small line under the name. */
+.sx-roster-group li sup {
+  display: block;
+  top: 0;
+  margin: 0.15rem 0 0;
+  line-height: 1.3;
 }
 .sx-roster-group sup {
   margin-left: 0.35rem;
@@ -1730,6 +1819,65 @@ body:not(.is-preload) .sx-turn {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--group, #1e3a5f);
+}
+
+/* Founder page client roster: a small category icon in a tinted disc in
+   front of each group's title (Scott, 2026-12-24). Generic icons only,
+   no client logos, so nothing implies an endorsement. */
+.sx-roster-group h3 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding-left: 3.25rem;
+}
+.sx-roster-group h3::before,
+.sx-roster-group h3::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+}
+.sx-roster-group h3::after {
+  left: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-top: -1.25rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--group, #1e3a5f) 12%, #ffffff);
+}
+.sx-roster-group h3::before {
+  z-index: 1;
+  left: 0.6rem;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: -0.65rem;
+  background: var(--group, #1e3a5f);
+  -webkit-mask: var(--roster-icon) center / contain no-repeat;
+  mask: var(--roster-icon) center / contain no-repeat;
+}
+.sx-roster-group.is-brands {
+  --roster-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik02IDdoMTJsMSAxNEg1eiIvPjxwYXRoIGQ9Ik05IDdWNWEzIDMgMCAwIDEgNiAwdjIiLz48L3N2Zz4=");
+}
+.sx-roster-group.is-pro {
+  --roster-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik04IDRoOHY1YTQgNCAwIDAgMS04IDB6Ii8+PHBhdGggZD0iTTggNkg1YTMgMyAwIDAgMCAzIDQiLz48cGF0aCBkPSJNMTYgNmgzYTMgMyAwIDAgMS0zIDQiLz48cGF0aCBkPSJNMTIgMTN2NCIvPjxwYXRoIGQ9Ik04IDIwaDgiLz48L3N2Zz4=");
+}
+.sx-roster-group.is-collegiate {
+  --roster-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjkiLz48cGF0aCBkPSJNMyAxMmgxOCIvPjxwYXRoIGQ9Ik0xMiAzdjE4Ii8+PHBhdGggZD0iTTUuNiA1LjZhOSA5IDAgMCAxIDAgMTIuOCIvPjxwYXRoIGQ9Ik0xOC40IDUuNmE5IDkgMCAwIDAgMCAxMi44Ii8+PC9zdmc+");
+}
+.sx-roster-group.is-motorsports {
+  --roster-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik01IDIxVjRoMTR2MTBINSIvPjxwYXRoIGQ9Ik01IDRoNC42N3YzLjMzSDV6TTE0LjMzIDRIMTl2My4zM2gtNC42N3pNOS42NyA3LjMzaDQuNjd2My4zNEg5LjY3ek01IDEwLjY3aDQuNjdWMTRINXpNMTQuMzMgMTAuNjdIMTlWMTRoLTQuNjd6IiBmaWxsPSJibGFjayIgc3Ryb2tlPSJub25lIi8+PC9zdmc+");
+}
+.sx-roster-group.is-education {
+  --roster-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yIDlsMTAtNSAxMCA1LTEwIDV6Ii8+PHBhdGggZD0iTTYgMTF2NWMwIDEuNSAyLjcgMyA2IDNzNi0xLjUgNi0zdi01Ii8+PHBhdGggZD0iTTIyIDl2NiIvPjwvc3ZnPg==");
+}
+.sx-roster-group.is-health {
+  --roster-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0zIDEyaDRsMi01IDQgMTAgMi01aDYiLz48L3N2Zz4=");
+}
+.sx-roster-group.is-nonprofit {
+  --roster-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMiAyMHMtNy00LjUtNy0xMGE0IDQgMCAwIDEgNy0yLjZBNCA0IDAgMCAxIDE5IDEwYzAgNS41LTcgMTAtNyAxMHoiLz48L3N2Zz4=");
+}
+.sx-roster-group.is-partners {
+  --roster-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjkiLz48cGF0aCBkPSJNOCAxMi41bDIuNyAyLjdMMTYuNSA5LjUiLz48L3N2Zz4=");
 }
 
 /* Credentials: two large cards per row; the logo sits at the top of the
@@ -1934,11 +2082,15 @@ body:not(.is-preload) .sx-jump-list li {
   grid-template-areas:
     "copy form"
     "steps form";
-  gap: 2.5rem 4rem;
+  gap: 1.5rem 4rem;
   align-items: start;
 }
 .sx-contact-copy {
   grid-area: copy;
+}
+/* "What happens next" sits close under the lede (Scott, 2026-12-24). */
+.sx-contact-copy > :last-child {
+  margin-bottom: 0;
 }
 .sx-contact-form {
   grid-area: form;
