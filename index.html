@@ -727,6 +727,11 @@
       .hx-work-link {
         margin: 1.25rem 0 0;
       }
+      /* The client rows sit right under "See all 8 case studies" instead
+         of after the wrapper's 120px bottom padding (Scott, 2026-12-26). */
+      #fourth > .inner {
+        padding-bottom: 2rem;
+      }
 
       @media screen and (max-width: 980px) {
         .hx-hero-inner {
@@ -828,19 +833,9 @@
         }
       }
 
-      /* Client work image scroller: 3px black rules above and below, and a
-         3px black divider between tiles (black since 2026-10-23, so the
-         white logo tiles stay separate). */
-      #fourth .gallery {
-        border-top: 3px solid #000000;
-        border-bottom: 3px solid #000000;
-      }
-      #fourth .gallery article + article {
-        border-left: 3px solid #000000;
-      }
       /* Client work: light diagonal stripes behind the heading that fade
          out toward the middle, like About's idea band (Scott, 2026-12-16).
-         The gallery's opaque tiles sit over them. */
+         The white client rows sit over them. */
       #fourth {
         position: relative;
       }
@@ -860,55 +855,196 @@
       #fourth > * {
         position: relative;
       }
-      #fourth .gallery {
-        background: #ffffff;
+      /* Client work index (Scott, 2026-12-26): a numbered list of the
+         client case studies, two columns of rows above 980px, one below.
+         Each row is a link: the client's tile filling its left side, a sector label with its number, the
+         name, a one-line result, and an arrow. A blue bar grows along the
+         row's left edge on hover. */
+      .hx-work-index {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem 1.5rem;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 0 2.5rem 6rem;
+        text-align: left;
       }
-      /* Client work grid (Scott, 2026-12-23): above phone width the 8
-         client tiles are a static grid, 4 per row (2 below 981px), with
-         3px black lines between tiles; phones keep the swipe row. Tiles
-         stay at their scroller size (360x250) or smaller. */
-      @media screen and (min-width: 737px) {
-        #fourth .gallery {
-          border: 0;
-          background: transparent;
-          padding: 0 1.5rem 6rem;
+      .hx-work-index li {
+        margin: 0;
+        padding: 0;
+      }
+      .hx-work-row {
+        position: relative;
+        display: grid;
+        grid-template-columns: 300px minmax(0, 1fr);
+        align-items: stretch;
+        gap: 1.5rem;
+        height: 100%;
+        min-height: 208px; /* 300px column at the tiles' 36:25 shape */
+        padding: 0 4.75rem 0 0; /* room for the arrow */
+        background: #ffffff;
+        border: 1px solid #dbe3ec;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+        color: inherit;
+        text-decoration: none;
+        border-bottom: 1px solid #dbe3ec;
+        overflow: hidden;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      }
+      .hx-work-row::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: #2563eb;
+        transform: scaleY(0);
+        transform-origin: bottom;
+        transition: transform 0.25s ease;
+      }
+      .hx-work-row:hover,
+      .hx-work-row:focus-visible {
+        transform: translateY(-2px);
+        border-color: #b9c9e3;
+        box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12);
+      }
+      .hx-work-row:hover::before,
+      .hx-work-row:focus-visible::before {
+        transform: scaleY(1);
+      }
+      /* The tile fills the row's whole left side, edge to edge and top to
+         bottom (Scott, 2026-12-26), with a hairline between it and the text
+         so the white logo tiles stay separate from the white row. */
+      .hx-work-thumb {
+        position: relative;
+        display: block;
+        min-width: 0;
+        overflow: hidden;
+        border-right: 1px solid #dbe3ec;
+        background: #000000;
+      }
+      .hx-work-thumb img {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .hx-work-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.3rem;
+        min-width: 0;
+        padding: 1.25rem 0;
+      }
+      .hx-work-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: #64748b;
+      }
+      .hx-work-num {
+        color: #2563eb;
+        font-variant-numeric: tabular-nums;
+      }
+      .hx-work-num::after {
+        content: "";
+        display: inline-block;
+        width: 1.25rem;
+        height: 1px;
+        margin-left: 0.6rem;
+        vertical-align: middle;
+        background: #cbd5e1;
+      }
+      .hx-work-body h3 {
+        margin: 0;
+        font-size: 1.3rem;
+        line-height: 1.25;
+        color: #0f172a;
+      }
+      .hx-work-result {
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #334155;
+      }
+      .hx-work-go {
+        position: absolute;
+        top: 50%;
+        right: 1.25rem;
+        margin-top: -1.25rem;
+        display: grid;
+        place-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        background: #eef3fb;
+        color: #1e3a5f;
+        transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      }
+      .hx-work-row:hover .hx-work-go,
+      .hx-work-row:focus-visible .hx-work-go {
+        background: #1e3a5f;
+        color: #ffffff;
+        transform: translateX(3px);
+      }
+      @media screen and (max-width: 980px) {
+        .hx-work-index {
+          grid-template-columns: minmax(0, 1fr);
+          max-width: 760px;
+          padding: 0 1.5rem 4.5rem;
         }
-        #fourth .gallery > .forward,
-        #fourth .gallery > .backward {
+      }
+      @media screen and (max-width: 736px) {
+        .hx-work-index {
+          padding: 0 1rem 3.5rem;
+          gap: 0.75rem;
+        }
+        .hx-work-row {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 0;
+          padding: 0;
+        }
+        .hx-work-go {
           display: none;
         }
-        #fourth .gallery > .inner {
-          display: grid;
-          grid-template-columns: repeat(4, minmax(0, 360px));
-          gap: 3px;
-          width: fit-content;
-          max-width: 100%;
-          margin: 0 auto;
-          border: 3px solid #000000;
-          background: #000000;
-          overflow: hidden !important;
+        /* Phones: the tile runs full width on top, the text under it. */
+        .hx-work-row {
+          min-height: 0;
         }
-        #fourth .gallery article {
-          max-width: none;
-          background: #ffffff;
-        }
-        #fourth .gallery article + article {
-          border-left: 0;
-        }
-        #fourth .gallery.style2 article img.image {
-          width: 100%;
-          height: auto;
+        .hx-work-thumb {
           aspect-ratio: 36 / 25;
+          border-right: 0;
+          border-bottom: 1px solid #dbe3ec;
+        }
+        .hx-work-body {
+          padding: 1rem 1.1rem 1.15rem;
+        }
+        .hx-work-body h3 {
+          font-size: 1.1rem;
+        }
+        .hx-work-result {
+          font-size: 0.92rem;
         }
       }
-      @media screen and (min-width: 737px) and (max-width: 980px) {
-        #fourth .gallery > .inner {
-          grid-template-columns: repeat(2, minmax(0, 360px));
+      @media (prefers-reduced-motion: reduce) {
+        .hx-work-row,
+        .hx-work-row::before,
+        .hx-work-go {
+          transition: none;
         }
       }
-      /* Closing call to action: a deep navy band that continues straight
-         out of the dark storefront photos in the gallery above, so the two
-         read as one closing section, then hands off to the white footer. */
+      /* Closing call to action: a deep navy band below the Client work
+         index and the grant band, then hands off to the white footer. */
       .home-cta {
         background:
           radial-gradient(circle at 85% 20%, rgba(76, 139, 245, 0.28), transparent 55%),
@@ -1114,157 +1250,58 @@
               pressure - traffic spikes, inventory chaos, and everything in
               between.
             </p>
-            <p class="hx-work-link"><a href="/case-studies" class="hx-link">See the case studies<i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+            <p class="hx-work-link"><a href="/case-studies" class="hx-link">See all 8 case studies<i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
           </div>
-          <div class="gallery style2 medium lightbox onscroll-fade-in">
-            <article>
-              <img
-                src="images/gallery/thumbs/01.webp?v=ba73c3b9e9"
-                width="309"
-                height="250"
-                class="image"
-                alt="Hawkeye Fan Shop storefront, the official University of Iowa Athletics retailer"
-                loading="lazy" />
-              <div class="caption">
-                <h3>Hawkeye Fan Shop</h3>
-                <p>Official Iowa Athletics retailer.</p>
-                <ul class="actions fixed">
-                  <li>
-                    <a href="/case-studies/hawkeye-fan-shop" aria-label="Read the case study: Hawkeye Fan Shop"><span class="button small primary">View Case Study<i class="fas fa-arrow-right" aria-hidden="true"></i></span></a>
-                  </li>
-                </ul>
-              </div>
-            </article>
-            <article>
-              <img
-                src="images/gallery/thumbs/02.webp?v=51eb59c9f5"
-                width="309"
-                height="250"
-                class="image"
-                alt="The Black and Gold Shop storefront, the official Hawkeyes retail partner"
-                loading="lazy" />
-              <div class="caption">
-                <h3>The Black &amp; Gold Shop</h3>
-                <p>Official Hawkeyes retail partner.</p>
-                <ul class="actions fixed">
-                  <li>
-                    <a href="/case-studies/the-black-and-gold-shop"
-                      aria-label="Read the case study: The Black &amp; Gold Shop">
-                      <span class="button small primary">View Case Study<i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </article>
-            <article>
-              <img
-                src="images/gallery/thumbs/15.webp?v=2b928afbbe"
-                width="309"
-                height="250"
-                class="image"
-                alt="The Kitchens hanging sign outside its Branson Landing store at night"
-                loading="lazy" />
-              <div class="caption">
-                <h3>Kitchens</h3>
-                <p>A family-owned store since 1992.</p>
-                <ul class="actions fixed">
-                  <li>
-                    <a href="/case-studies/kitchens" aria-label="Read the case study: Kitchens"><span class="button small primary">View Case Study<i class="fas fa-arrow-right" aria-hidden="true"></i></span></a>
-                  </li>
-                </ul>
-              </div>
-            </article>
-            <article>
-              <img
-                src="images/gallery/thumbs/17.webp?v=8012a6ad25"
-                width="309"
-                height="250"
-                class="image"
-                alt="Couchletics logo, a couch beside the Couchletics wordmark and the line Athletic Dept. of Rest"
-                loading="lazy" />
-              <div class="caption">
-                <h3>Couchletics</h3>
-                <p>A brand and its store, built from scratch.</p>
-                <ul class="actions fixed">
-                  <li>
-                    <a href="/case-studies/couchletics" aria-label="Read the case study: Couchletics"><span class="button small primary">View Case Study<i class="fas fa-arrow-right" aria-hidden="true"></i></span></a>
-                  </li>
-                </ul>
-              </div>
-            </article>
-            <article>
-              <img
-                src="images/gallery/thumbs/16.webp?v=549d41fd98"
-                width="309"
-                height="250"
-                class="image"
-                alt="Snoring Beagle logo, a snoring beagle above the wordmark"
-                loading="lazy" />
-              <div class="caption">
-                <h3>Snoring Beagle</h3>
-                <p>A dog bed store, matched to how dogs sleep.</p>
-                <ul class="actions fixed">
-                  <li>
-                    <a href="/case-studies/snoring-beagle" aria-label="Read the case study: Snoring Beagle"><span class="button small primary">View Case Study<i class="fas fa-arrow-right" aria-hidden="true"></i></span></a>
-                  </li>
-                </ul>
-              </div>
-            </article>
-            <article>
-              <img
-                src="images/gallery/thumbs/18.webp?v=1f589d200b"
-                width="309"
-                height="250"
-                class="image"
-                alt="The Lottery Matrix logo, a red lottery ball numbered 13 beside the wordmark"
-                loading="lazy" />
-              <div class="caption">
-                <h3>The Lottery Matrix</h3>
-                <p>Every draw, measured against chance.</p>
-                <ul class="actions fixed">
-                  <li>
-                    <a href="/case-studies/the-lottery-matrix" aria-label="Read the case study: The Lottery Matrix"><span class="button small primary">View Case Study<i class="fas fa-arrow-right" aria-hidden="true"></i></span></a>
-                  </li>
-                </ul>
-              </div>
-            </article>
-            <article>
-              <img
-                src="images/gallery/thumbs/19.webp?v=43858e9d14"
-                width="309"
-                height="250"
-                class="image"
-                alt="Abracalytics logo in white on deep navy, a magic wand over a top hat holding a rising bar chart"
-                loading="lazy" />
-              <div class="caption">
-                <h3>Abracalytics</h3>
-                <p>Enterprise analytics, without the smoke and mirrors.</p>
-                <ul class="actions fixed">
-                  <li>
-                    <a href="/case-studies/abracalytics" aria-label="Read the case study: Abracalytics"><span class="button small primary">View Case Study<i class="fas fa-arrow-right" aria-hidden="true"></i></span></a>
-                  </li>
-                </ul>
-              </div>
-            </article>
-            <article>
-              <img
-                src="images/gallery/thumbs/20.webp?v=62f342af5d"
-                width="309"
-                height="250"
-                class="image"
-                alt="Wedding 5000 logo, a gold script W with a rose, tiara and veil, above the wordmark"
-                loading="lazy" />
-              <div class="caption">
-                <h3>Wedding 5000</h3>
-                <p>Marketing pages for a live wedding marketplace app.</p>
-                <ul class="actions fixed">
-                  <li>
-                    <a href="/case-studies/wedding5000" aria-label="Read the case study: Wedding 5000"><span class="button small primary">View Case Study<i class="fas fa-arrow-right" aria-hidden="true"></i></span></a>
-                  </li>
-                </ul>
-              </div>
-            </article>
-          </div>
+          <!-- Client work index (Scott, 2026-12-26): four featured client case
+               studies as numbered rows, each with a short result line taken
+               from that case study. Replaced the 8-tile image grid. The link
+               above says how many case studies there are in all. -->
+          <ol class="hx-work-index">
+            <li>
+              <a href="/case-studies/hawkeye-fan-shop" class="hx-work-row" aria-label="Read the case study: Hawkeye Fan Shop">
+                <span class="hx-work-thumb"><img src="images/gallery/thumbs/01.webp?v=ba73c3b9e9" width="309" height="250" alt="Hawkeye Fan Shop storefront, the official University of Iowa Athletics retailer" loading="lazy" decoding="async" /></span>
+                <span class="hx-work-body">
+                  <span class="hx-work-meta"><span class="hx-work-num">01</span>Collegiate retail</span>
+                  <h3>Hawkeye Fan Shop</h3>
+                  <span class="hx-work-result">A storefront built to hold up through a decade of gameday traffic.</span>
+                </span>
+                <span class="hx-work-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+              </a>
+            </li>
+            <li>
+              <a href="/case-studies/kitchens" class="hx-work-row" aria-label="Read the case study: Kitchens">
+                <span class="hx-work-thumb"><img src="images/gallery/thumbs/15.webp?v=2b928afbbe" width="309" height="250" alt="The Kitchens hanging sign outside its Branson Landing store at night" loading="lazy" decoding="async" /></span>
+                <span class="hx-work-body">
+                  <span class="hx-work-meta"><span class="hx-work-num">02</span>Specialty retail</span>
+                  <h3>Kitchens</h3>
+                  <span class="hx-work-result">Two stores on one page, with every old link kept.</span>
+                </span>
+                <span class="hx-work-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+              </a>
+            </li>
+            <li>
+              <a href="/case-studies/snoring-beagle" class="hx-work-row" aria-label="Read the case study: Snoring Beagle">
+                <span class="hx-work-thumb"><img src="images/gallery/thumbs/16.webp?v=549d41fd98" width="309" height="250" alt="Snoring Beagle logo, a snoring beagle above the wordmark" loading="lazy" decoding="async" /></span>
+                <span class="hx-work-body">
+                  <span class="hx-work-meta"><span class="hx-work-num">03</span>Pet brand</span>
+                  <h3>Snoring Beagle</h3>
+                  <span class="hx-work-result">Launched with a bed finder and shipping straight from the maker.</span>
+                </span>
+                <span class="hx-work-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+              </a>
+            </li>
+            <li>
+              <a href="/case-studies/wedding5000" class="hx-work-row" aria-label="Read the case study: Wedding 5000">
+                <span class="hx-work-thumb"><img src="images/gallery/thumbs/20.webp?v=62f342af5d" width="309" height="250" alt="Wedding 5000 logo, a gold script W with a rose, tiara and veil, above the wordmark" loading="lazy" decoding="async" /></span>
+                <span class="hx-work-body">
+                  <span class="hx-work-meta"><span class="hx-work-num">04</span>Wedding marketplace</span>
+                  <h3>Wedding 5000</h3>
+                  <span class="hx-work-result">Marketing pages launched on deadline, with no changes to the live app.</span>
+                </span>
+                <span class="hx-work-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
+              </a>
+            </li>
+          </ol>
         </section>
         <!-- Website Grant: the yearly free-website grant. Facts match
              /website-grant; years roll over via website-grant.js. -->
