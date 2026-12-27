@@ -1,0 +1,1141 @@
+/*
+ * Homepage styles (hx-*), moved out of index.html's inline <style>
+ * (2026-12-27) so they cache between visits. The homepage loads
+ * home-min.css; edit this file and regenerate it with MinifyAll.
+ */
+.gallery.style2 article img.image {
+  width: 360px;
+  height: 250px;
+}
+
+/* Tailored Digital Platforms gallery: the theme turns caption links
+   navy on hover, which disappears over the dark photo overlay. Keep
+   them white and underline on hover/focus instead. */
+.gallery.style2 .caption p a:hover,
+.gallery.style2 .caption p a:focus-visible {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Homepage redesign (2026-10) ----------
+   Palette: navy #1e3a5f, ink #0f172a, slate #475569, link blue
+   #2563eb, and the Measure / Build / Improve accents (blue #2563eb,
+   amber #b45309, green #15803d; amber is darker than the nav's
+   #ca8a04 so it reads on white). */
+
+/* Hero: copy on the left, an animated card on the right that retells
+   a real Field Note (two properties counting the same checkout). */
+.hx-hero {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+}
+.hx-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(30, 58, 95, 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+  pointer-events: none;
+}
+.hx-hero-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 3.5rem;
+  align-items: center;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 3.5rem;
+}
+.hx-eyebrow {
+  margin: 0 0 1.1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1e3a5f;
+}
+.hx-title {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #0f172a;
+}
+.hx-title em {
+  font-style: normal;
+  color: #2563eb;
+}
+.hx-lede {
+  max-width: 34rem;
+  margin: 0 0 2rem;
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: #475569;
+}
+.hx-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2rem;
+}
+.hx-actions .button {
+  margin: 0;
+}
+.hx-link,
+.hx-pillar-link,
+.hx-card-link {
+  font-weight: 600;
+  color: #2563eb;
+  text-decoration: none;
+  border-bottom: none;
+}
+.hx-link i,
+.hx-pillar-link i,
+.hx-card-link i {
+  margin-left: 0.45rem;
+  font-size: 0.85em;
+  transition: transform 0.2s ease;
+}
+.hx-link:hover i,
+.hx-pillar-link:hover i,
+.hx-card-link:hover i {
+  transform: translateX(3px);
+}
+
+.hx-visual {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+.hx-card {
+  position: relative;
+  padding: 1.5rem 1.6rem 1.35rem;
+  background: #ffffff;
+  border: 1px solid #dbe3ec;
+  border-radius: 16px;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 24px 48px -12px rgba(15, 23, 42, 0.18);
+}
+.hx-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+.hx-card-head .hx-tag {
+  margin-left: auto;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: #f0fdf4;
+  color: #15803d;
+}
+.hx-pulse {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #2563eb;
+}
+.hx-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.hx-row-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+.hx-row-value {
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+.hx-row-before del {
+  position: relative;
+  color: #94a3b8;
+  text-decoration: none;
+}
+/* The strike draws across once the page is ready. */
+.hx-row-before del::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 55%;
+  height: 2px;
+  background: #dc2626;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.7s ease 1.4s;
+}
+body:not(.is-preload) .hx-row-before del::after {
+  transform: scaleX(1);
+}
+.hx-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1rem 0 0.75rem;
+}
+.hx-chart .hx-axis {
+  stroke: #e2e8f0;
+  stroke-width: 1;
+}
+.hx-chart .hx-inflated {
+  fill: rgba(220, 38, 38, 0.08);
+  stroke: rgba(220, 38, 38, 0.35);
+  stroke-dasharray: 4 4;
+}
+.hx-chart .hx-note {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  fill: #dc2626;
+  text-transform: uppercase;
+}
+.hx-chart .hx-line {
+  fill: none;
+  stroke: #1e3a5f;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 480;
+  stroke-dashoffset: 480;
+  transition: stroke-dashoffset 1.4s ease 0.2s;
+}
+.hx-chart .hx-fixed {
+  fill: none;
+  stroke: #16a34a;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 0.5s ease 2.1s;
+}
+body:not(.is-preload) .hx-chart .hx-line {
+  stroke-dashoffset: 0;
+}
+body:not(.is-preload) .hx-chart .hx-fixed {
+  opacity: 1;
+}
+.hx-flag {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  background: #fef2f2;
+  color: #991b1b;
+}
+.hx-row-after .hx-row-value {
+  color: #15803d;
+  font-weight: 600;
+}
+.hx-row-after {
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.5s ease 2.2s,
+    transform 0.5s ease 2.2s;
+}
+body:not(.is-preload) .hx-row-after {
+  opacity: 1;
+  transform: none;
+}
+.hx-card-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 1.25rem;
+  padding: 0.6rem 1.15rem;
+  border: 1px solid #bfdbfe;
+  border-bottom: 1px solid #bfdbfe;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  background: #eff6ff;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+.hx-card-link:hover {
+  background: #dbeafe;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+}
+/* Status pills in a row under the card (they used to float over
+   its corners and covered the card's text). */
+.hx-chips {
+  margin: 0.6rem 0 0;
+  padding: 0.15rem 1.1rem;
+  border: 1px solid #dbe3ec;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 10px 24px -16px rgba(15, 23, 42, 0.3);
+}
+.hx-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0.45rem 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+.hx-chip + .hx-chip {
+  border-top: 1px solid #eef2f6;
+}
+.hx-chip-dot {
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.18);
+}
+.hx-chip-b .hx-chip-dot {
+  background: #b45309;
+  box-shadow: 0 0 0 4px rgba(180, 83, 9, 0.16);
+}
+.hx-caption {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  text-align: right;
+  color: #64748b;
+}
+
+/* Trust strip: client logos in grayscale, color on hover. The logos
+   run in one row that scrolls on a loop at every width (desktop too,
+   since 2026-10-18). The list holds two copies, and moving it by half
+   its width brings the second copy exactly where the first started.
+   Spacing is padding, not gap, so both halves measure the same. The
+   track clips the row and fades its edges; hovering pauses it so a
+   logo can be looked at. */
+.hx-proof {
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+.hx-proof-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2.5rem;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem;
+}
+.hx-proof-label {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+.hx-logos-track {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+}
+.hx-logos {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: hx-logo-scroll 40s linear infinite;
+}
+.hx-logos-track:hover .hx-logos {
+  animation-play-state: paused;
+}
+.hx-logos li {
+  flex: none;
+  margin: 0;
+  padding: 0 3.5rem 0 0;
+}
+.hx-logos img {
+  display: block;
+  width: auto;
+  height: 36px;
+  filter: grayscale(1);
+  opacity: 0.7;
+  transition:
+    filter 0.25s ease,
+    opacity 0.25s ease;
+}
+.hx-logos img:hover {
+  filter: none;
+  opacity: 1;
+}
+.hx-logos img.is-badge {
+  height: 54px;
+}
+@keyframes hx-logo-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* Shared section frame for the new sections. */
+.hx-section-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+}
+.hx-kicker {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #2563eb;
+}
+.hx-section-head {
+  max-width: 56rem;
+  margin: 0 0 2.75rem;
+}
+.hx-section-head h2 {
+  margin: 0 0 0.75rem;
+  color: #2563eb;
+}
+/* Accent bar in front of section titles, as on the other pages. */
+/* A faint wash behind the title, fading out to the right. */
+.hx-section-head h2 {
+  padding: 0.3em 0.6em;
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.09), transparent 60%);
+}
+/* No wash on the dark band, just the bar icon (Scott, 2026-12-27). */
+.hx-process .hx-section-head h2 {
+  padding: 0;
+  background: none;
+}
+.hx-section-head h2::before {
+  content: "";
+  /* A small bar chart: three bars rising left to right. */
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-right: 0.6rem;
+  background:
+    linear-gradient(var(--title-bar, #2563eb), var(--title-bar, #2563eb)) 0 100% / 24% 40% no-repeat,
+    linear-gradient(var(--title-bar, #2563eb), var(--title-bar, #2563eb)) 50% 100% / 24% 70% no-repeat,
+    linear-gradient(var(--title-bar, #2563eb), var(--title-bar, #2563eb)) 100% 100% / 24% 100% no-repeat;
+  vertical-align: -0.05em;
+}
+.hx-section-head p {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #475569;
+}
+
+/* What Scott Labz does: the problem a retailer feels, then the fix,
+   in Measure / Build / Improve colors. Replaces the three tall
+   image sections. */
+.hx-problems {
+  background: #f5f7fb;
+}
+.hx-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.hx-pillar {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid var(--hx, #1e3a5f);
+  border-radius: 12px;
+}
+.hx-pillar.is-measure {
+  --hx: #2563eb;
+}
+.hx-pillar.is-build {
+  --hx: #b45309;
+}
+.hx-pillar.is-improve {
+  --hx: #15803d;
+}
+.hx-verb {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hx);
+}
+.hx-pillar h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.3rem;
+  line-height: 1.3;
+  color: #0f172a;
+}
+.hx-pillar > p:not(.hx-verb) {
+  margin: 0 0 1.1rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #475569;
+}
+.hx-pillar ul {
+  flex: 1;
+  margin: 0 0 1.25rem;
+  padding: 1rem 0 0;
+  border-top: 1px solid #eef2f7;
+  list-style: none;
+}
+.hx-pillar li {
+  position: relative;
+  margin: 0 0 0.4rem;
+  padding: 0 0 0 1.1rem;
+  font-size: 0.9rem;
+  color: #334155;
+}
+.hx-pillar li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--hx);
+}
+.hx-pillar-link {
+  color: var(--hx);
+}
+/* The Campaigns practice as a fourth card, full width under the three,
+   its label, line and link on one row (Scott, 2026-12-27). */
+.hx-pillar.is-campaigns {
+  --hx: #7c2d92;
+}
+/* Above 980px the card splits in two: label, headline and text on
+   the left, the services and link on the right. */
+.hx-also {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  column-gap: 3rem;
+  margin: 1.5rem 0 0;
+}
+.hx-also-side {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 2.5rem;
+  border-left: 1px solid #e2e8f0;
+}
+.hx-also-side ul {
+  flex: none;
+  padding: 0;
+  border-top: 0;
+}
+.hx-also > p:not(.hx-verb) {
+  margin-bottom: 0;
+}
+
+/* How an engagement works: the four stages from the FAQ on a dark
+   band, joined by a line on wide screens. */
+.hx-process {
+  background: #1e3f8f;
+  color: rgba(255, 255, 255, 0.82);
+}
+.hx-process .hx-kicker {
+  color: #dbeafe;
+}
+.hx-process h2 {
+  color: #ffffff;
+}
+.hx-process h2::before {
+  --title-bar: #dbeafe;
+}
+.hx-process .hx-section-head p {
+  color: rgba(255, 255, 255, 0.75);
+}
+.hx-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+.hx-steps::before {
+  content: "";
+  position: absolute;
+  top: 1.35rem;
+  left: 1.35rem;
+  right: 1.35rem;
+  height: 2px;
+  background: linear-gradient(90deg, #ffffff, #fcd34d, #86efac, #dbeafe);
+  opacity: 0.6;
+}
+.hx-steps li {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+.hx-step-n {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  margin-bottom: 1.1rem;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: #2f5597;
+  color: #ffffff;
+}
+.hx-steps h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+  color: #ffffff;
+}
+.hx-steps p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.72);
+}
+/* The note under the steps is a pill bar: the line on a frosted pill,
+   its link a white pill button (Scott, 2026-12-27). */
+.hx-process-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 1.25rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 2.75rem auto 0;
+  padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+.hx-process-note a {
+  padding: 0.5rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: #ffffff;
+  font-weight: 600;
+  color: #1e3f8f;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+.hx-process-note a:hover,
+.hx-process-note a:focus-visible {
+  background: #dbeafe;
+}
+@media (max-width: 736px) {
+  .hx-process-note {
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+    text-align: center;
+  }
+}
+
+/* Each step is its own card. Its top bar and number disc step from
+   pale to strong sky blue, reading as progress (Scott, 2026-12-27);
+   titles stay white. The cards replace the joining line. */
+.hx-process {
+  /* Solid deep blue with faint 120px grid lines and a soft rising
+     line chart along the bottom, an analytics nod (Scott, 2026-12-27). */
+  background-color: #1e3f8f;
+  background-image:
+    url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpolygon points='0,260 120,238 240,250 360,204 480,216 600,168 720,182 840,128 960,142 1080,88 1200,58 1200,300 0,300' fill='rgba(147,197,253,0.08)'/%3E%3Cpolyline points='0,260 120,238 240,250 360,204 480,216 600,168 720,182 840,128 960,142 1080,88 1200,58' fill='none' stroke='rgba(147,197,253,0.35)' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"),
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 100% 55%, 120px 120px, 120px 120px;
+  background-position: left bottom, -1px -1px, -1px -1px;
+  background-repeat: no-repeat, repeat, repeat;
+}
+.hx-steps::before {
+  display: none;
+}
+.hx-steps li {
+  --step: #e0f2fe;
+  padding: 1.5rem 1.4rem 1.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 4px solid var(--step);
+  border-radius: 12px;
+  /* Opaque enough that the grid and chart lines behind don't run
+     through the text. */
+  background: rgba(30, 63, 143, 0.85);
+  /* Number and title on one row, the description full width below
+     (Scott, 2026-12-27). */
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  align-content: start;
+  column-gap: 0.85rem;
+}
+.hx-steps li > p {
+  grid-column: 1 / -1;
+  margin-top: 0.85rem;
+}
+.hx-steps li:nth-child(2) {
+  --step: #bae6fd;
+}
+.hx-steps li:nth-child(3) {
+  --step: #7dd3fc;
+}
+.hx-steps li:nth-child(4) {
+  --step: #38bdf8;
+}
+.hx-step-n {
+  margin-bottom: 0;
+  border: 0;
+  background: var(--step);
+  color: #0f1c2e;
+}
+.hx-steps h3 {
+  margin: 0;
+  color: #ffffff;
+}
+
+/* Client work heading link under the intro. */
+.hx-work-link {
+  margin: 1.25rem 0 0;
+}
+/* The client rows sit right under "See all 8 case studies" instead
+   of after the wrapper's 120px bottom padding (Scott, 2026-12-26). */
+#fourth > .inner {
+  padding-bottom: 2rem;
+}
+
+@media screen and (max-width: 980px) {
+  .hx-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding: 3.5rem 1.5rem 3rem;
+  }
+  .hx-visual {
+    max-width: 34rem;
+  }
+  .hx-pillars {
+    grid-template-columns: 1fr;
+  }
+  .hx-also {
+    display: flex;
+  }
+  .hx-also-side {
+    margin-top: 1.1rem;
+    padding: 1rem 0 0;
+    border-left: 0;
+    border-top: 1px solid #eef2f7;
+  }
+  .hx-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+  }
+  .hx-steps::before {
+    display: none;
+  }
+}
+@media screen and (max-width: 736px) {
+  .hx-section-inner {
+    padding: 3.5rem 1.25rem;
+  }
+  /* Phones: the label sits above the scrolling row, the logos are
+     smaller, and the loop runs a little faster. */
+  .hx-proof-inner {
+    padding: 1.5rem 1.25rem;
+  }
+  .hx-proof-label {
+    width: 100%;
+  }
+  .hx-logos-track {
+    flex-basis: 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent);
+  }
+  .hx-logos {
+    animation-duration: 30s;
+  }
+  .hx-logos li {
+    padding-right: 2.5rem;
+  }
+  .hx-logos img {
+    height: 26px;
+  }
+  .hx-logos img.is-badge {
+    height: 40px;
+  }
+  .hx-steps {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx-chart .hx-line,
+  .hx-chart .hx-fixed,
+  .hx-row-after,
+  .hx-row-before del::after {
+    transition: none;
+  }
+}
+/* Reduced motion: no scrolling strip at any width. The logos wrap in
+   place, one copy only. */
+@media (prefers-reduced-motion: reduce) {
+  .hx-logos-track {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .hx-logos {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem 3rem;
+    width: auto;
+    animation: none;
+  }
+  .hx-logos li {
+    padding-right: 0;
+  }
+  .hx-logos li.is-dup {
+    display: none;
+  }
+}
+@media screen and (max-width: 736px) and (prefers-reduced-motion: reduce) {
+  .hx-logos {
+    justify-content: flex-start;
+    gap: 1.25rem 1.75rem;
+  }
+}
+
+/* Client work: light diagonal stripes behind the heading that fade
+   out toward the middle, like About's idea band (Scott, 2026-12-16).
+   The white client rows sit over them. */
+#fourth {
+  position: relative;
+}
+#fourth::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(37, 99, 235, 0.14) 0 2px,
+    transparent 2px 22px
+  );
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 38%, transparent 62%, #000 100%);
+  mask-image: linear-gradient(90deg, #000 0%, transparent 38%, transparent 62%, #000 100%);
+  pointer-events: none;
+}
+#fourth > * {
+  position: relative;
+}
+/* Client work index (Scott, 2026-12-26): a numbered list of the
+   client case studies, two columns of rows above 980px, one below.
+   Each row is a link: the client's tile filling its left side, a sector label with its number, the
+   name, a one-line result, and an arrow. A blue bar grows along the
+   row's left edge on hover. */
+.hx-work-index {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 2.5rem 6rem;
+  text-align: left;
+}
+.hx-work-index li {
+  margin: 0;
+  padding: 0;
+}
+.hx-work-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: stretch;
+  gap: 1.5rem;
+  height: 100%;
+  min-height: 208px; /* 300px column at the tiles' 36:25 shape */
+  padding: 0 4.75rem 0 0; /* room for the arrow */
+  background: #ffffff;
+  border: 1px solid #dbe3ec;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid #dbe3ec;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.hx-work-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #2563eb;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.25s ease;
+}
+.hx-work-row:hover,
+.hx-work-row:focus-visible {
+  transform: translateY(-2px);
+  border-color: #b9c9e3;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12);
+}
+.hx-work-row:hover::before,
+.hx-work-row:focus-visible::before {
+  transform: scaleY(1);
+}
+/* The tile fills the row's whole left side, edge to edge and top to
+   bottom (Scott, 2026-12-26), with a hairline between it and the text
+   so the white logo tiles stay separate from the white row. */
+.hx-work-thumb {
+  position: relative;
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  border-right: 1px solid #dbe3ec;
+  background: #000000;
+}
+.hx-work-thumb img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hx-work-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+  min-width: 0;
+  padding: 1.25rem 0;
+}
+.hx-work-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #64748b;
+}
+.hx-work-num {
+  color: #2563eb;
+  font-variant-numeric: tabular-nums;
+}
+.hx-work-num::after {
+  content: "";
+  display: inline-block;
+  width: 1.25rem;
+  height: 1px;
+  margin-left: 0.6rem;
+  vertical-align: middle;
+  background: #cbd5e1;
+}
+.hx-work-body h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.25;
+  color: #0f172a;
+}
+.hx-work-result {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #334155;
+}
+.hx-work-go {
+  position: absolute;
+  top: 50%;
+  right: 1.25rem;
+  margin-top: -1.25rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #eef3fb;
+  color: #1e3a5f;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.hx-work-row:hover .hx-work-go,
+.hx-work-row:focus-visible .hx-work-go {
+  background: #1e3a5f;
+  color: #ffffff;
+  transform: translateX(3px);
+}
+@media screen and (max-width: 980px) {
+  .hx-work-index {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 760px;
+    padding: 0 1.5rem 4.5rem;
+  }
+}
+@media screen and (max-width: 736px) {
+  .hx-work-index {
+    padding: 0 1rem 3.5rem;
+    gap: 0.75rem;
+  }
+  .hx-work-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0;
+  }
+  .hx-work-go {
+    display: none;
+  }
+  /* Phones: the tile runs full width on top, the text under it. */
+  .hx-work-row {
+    min-height: 0;
+  }
+  .hx-work-thumb {
+    aspect-ratio: 36 / 25;
+    border-right: 0;
+    border-bottom: 1px solid #dbe3ec;
+  }
+  .hx-work-body {
+    padding: 1rem 1.1rem 1.15rem;
+  }
+  .hx-work-body h3 {
+    font-size: 1.1rem;
+  }
+  .hx-work-result {
+    font-size: 0.92rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx-work-row,
+  .hx-work-row::before,
+  .hx-work-go {
+    transition: none;
+  }
+}
+/* Closing call to action: a deep navy band below the Client work
+   index and the grant band, then hands off to the white footer. */
+.home-cta {
+  /* Solid navy (Scott, 2026-12-27). */
+  background: #1e3a5f;
+}
+.home-cta h2 {
+  color: #ffffff;
+}
+.home-cta p {
+  color: rgba(255, 255, 255, 0.82);
+}
+.home-cta .actions {
+  justify-content: center;
+}
+.home-cta .button.alt {
+  background-color: #ffffff;
+  box-shadow: none;
+  color: #1e3a5f !important;
+}
+.home-cta .button.alt:hover,
+.home-cta .button.alt:focus-visible {
+  background-color: #dbe7fb;
+}
+
+/* In the client's words, under the Client work rows (Scott, 2026-12-27). */
+.hx-quote {
+  max-width: 1600px;
+  margin: 0 auto;
+  text-align: left;
+  padding: 0 2.5rem 6rem;
+}
+.hx-quote blockquote {
+  position: relative;
+  margin: 0;
+  padding: 2rem 2.5rem 1.25rem 4.5rem;
+  border: 0;
+  border-left: 4px solid #ca8a04;
+  border-radius: 0 12px 12px 0;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+  font-style: normal;
+}
+.hx-quote blockquote::before {
+  content: "\201C";
+  position: absolute;
+  top: 0.6rem;
+  left: 1.4rem;
+  font-size: 4rem;
+  line-height: 1;
+  color: #ca8a04;
+}
+.hx-quote blockquote p {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.5;
+  color: #0f172a;
+}
+.hx-quote figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+  padding: 1rem 2.5rem 0 4.5rem;
+  font-size: 0.95rem;
+  color: #475569;
+}
+.hx-quote figcaption strong {
+  color: #0f172a;
+}
+/* The rows lose most of their bottom padding so the quote sits close. */
+#fourth .hx-work-index {
+  padding-bottom: 2rem;
+}
+
+@media screen and (max-width: 736px) {
+  .hx-quote {
+    padding: 0 1.25rem 4rem;
+  }
+  .hx-quote blockquote {
+    padding: 1.5rem 1.25rem 1rem 3.25rem;
+  }
+  .hx-quote blockquote::before {
+    left: 0.8rem;
+    font-size: 3rem;
+  }
+  .hx-quote blockquote p {
+    font-size: 1.1rem;
+  }
+  .hx-quote figcaption {
+    padding: 0.85rem 1.25rem 0 3.25rem;
+  }
+}

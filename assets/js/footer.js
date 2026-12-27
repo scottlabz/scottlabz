@@ -55,7 +55,7 @@ class ScottFooter extends HTMLElement {
 
                 <li style="display:flex;align-items:center;">
 
-                    <a href="https://www.bbb.org/us/il/normal/profile/data-analytics/scott-labz-0724-1000039342/#sealclick"
+                    <a href="https://www.bbb.org/us/il/peoria/profile/data-analytics/scott-labz-llc-0724-1000039342#sealclick"
                     id="bbblink"
                     class="ruhzbum"
                     target="_blank"
@@ -109,9 +109,9 @@ class ScottFooter extends HTMLElement {
 
             <div style="flex:1;min-width:150px;">
 
-              <h4 style="font-size:.9rem;text-transform:uppercase;margin:0;">
+              <h2 class="footer-group-title" style="font-size:.9rem;text-transform:uppercase;margin:0;">
                 SOLUTIONS
-              </h4>
+              </h2>
 
               <ul
                 style="
@@ -124,6 +124,12 @@ class ScottFooter extends HTMLElement {
                 <li>
                   <a href="/analytics-data">
                     Analytics &amp; Data
+                  </a>
+                </li>
+
+                <li>
+                  <a href="/measurement-audit">
+                    Measurement Audit
                   </a>
                 </li>
 
@@ -158,9 +164,9 @@ class ScottFooter extends HTMLElement {
 
             <div style="flex:1;min-width:150px;">
 
-              <h4 style="font-size:.9rem;text-transform:uppercase;margin:0;">
+              <h2 class="footer-group-title" style="font-size:.9rem;text-transform:uppercase;margin:0;">
                 RESOURCES
-              </h4>
+              </h2>
 
               <ul
                 style="
@@ -206,9 +212,9 @@ class ScottFooter extends HTMLElement {
 
             <div style="flex:1;min-width:150px;">
 
-              <h4 style="font-size:.9rem;text-transform:uppercase;margin:0;">
+              <h2 class="footer-group-title" style="font-size:.9rem;text-transform:uppercase;margin:0;">
                 COMPANY
-              </h4>
+              </h2>
 
               <ul
                 style="

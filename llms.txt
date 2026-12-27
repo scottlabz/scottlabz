@@ -16,6 +16,7 @@ Published writing is Field Notes (incident write-ups) and Insights (principles),
 
 - [Services overview](https://scottlabz.com/services): All consulting services in one place
 - [Analytics & Data](https://scottlabz.com/analytics-data): Measurement foundations, tracking implementation, dashboards, and reliable reporting
+- [Measurement Audit](https://scottlabz.com/measurement-audit): Fixed-scope review of tracking, data quality, and reporting, with findings ranked by business impact and a fix plan
 - [Web & Digital Solutions](https://scottlabz.com/web-digital): Custom web development, ecommerce platforms, and digital infrastructure
 - [Conversion Optimization & Testing](https://scottlabz.com/conversion-optimization): Structured testing, funnel analysis, and evidence-based site changes
 - [Advertising & Media Buying](https://scottlabz.com/advertising-media-buying): Campaign planning, media buying, and conversion tracking built on the same measurement discipline
