@@ -1109,6 +1109,11 @@ body:not(.is-preload) .sx-sector-list li {
 .sx-pillar.is-build {
   --pillar: #b45309;
 }
+/* Amber text on its own tint falls just short of 4.5:1, so the tags take
+   a deeper amber (2026-12-27). */
+.sx-pillar.is-build .sx-pillar-tags span {
+  color: #92400e;
+}
 .sx-pillar.is-improve {
   --pillar: #15803d;
 }
@@ -1808,7 +1813,9 @@ body:not(.is-preload) .sx-turn {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--group, #1e3a5f);
+  /* The group color darkened, so the gold group still passes text
+     contrast (2026-12-27). */
+  color: color-mix(in srgb, var(--group, #1e3a5f) 75%, #000);
 }
 /* Founder page: the link to /clients as a light blue banner under the
    roster cards: the 280+ figure, a short heading and line, and a navy
@@ -2033,7 +2040,9 @@ body:not(.is-preload) .sx-turn {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--cred, #1e3a5f);
+  /* The brand color darkened, so light brand colors pass text contrast
+     (2026-12-27); the bar keeps the brand color itself. */
+  color: color-mix(in srgb, var(--cred, #1e3a5f) 50%, #0f172a);
 }
 .sx-cred h3 {
   margin: 0 0 0.4rem;

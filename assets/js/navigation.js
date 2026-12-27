@@ -265,7 +265,9 @@ class ScottNav extends HTMLElement {
         }
         .sl-bar[aria-current="page"] .sl-bar-label {
           font-weight: 700;
-          color: var(--bar-color, #1e3a5f);
+          /* A darker shade of the bar color, so light bars (Work's gold,
+             Why Us' cyan) still pass text contrast (2026-12-27). */
+          color: color-mix(in srgb, var(--bar-color, #1e3a5f) 75%, #000);
           text-decoration: underline;
           text-underline-offset: 3px;
         }

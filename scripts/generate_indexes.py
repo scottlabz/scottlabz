@@ -416,7 +416,7 @@ def cs_render_client(n: dict, deep_count: int = 0) -> str:
     if deep_count and (ROOT / "case-studies" / n["slug"] / "deep-dives.html").is_file():
         more = (f'                    <a href="case-studies/{attr(n["slug"])}/deep-dives" class="cs-showcase-more">'
                 f'See all {deep_count} deep dives<i class="fas fa-arrow-right" aria-hidden="true"></i></a>\n')
-    view = f'<a href="case-studies/{attr(n["slug"])}" class="{attr(button)}" aria-label="{attr(n["button_text"])}">View Case Study</a>\n'
+    view = f'<a href="case-studies/{attr(n["slug"])}" class="{attr(button)}" aria-label="View Case Study: {attr(n["title"])}">View Case Study</a>\n'
     # With a deep-dives link, the button and link share a box so the link
     # centers under the button.
     actions = (f'                  <div class="cs-showcase-actions">\n                    {view}{more}                  </div>\n'
