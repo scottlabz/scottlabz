@@ -189,13 +189,13 @@ class ScottFooter extends HTMLElement {
                 </li>
 
                 <li>
-                  <a href="/website-grant">
+                  <a href="/website-grant" class="footer-accent-link">
                     Website Grant
                   </a>
                 </li>
 
                 <li>
-                  <a href="/free-websites-for-dog-shelters">
+                  <a href="/free-websites-for-dog-shelters" class="footer-accent-link">
                     Shelter Websites
                   </a>
                 </li>
@@ -258,6 +258,22 @@ class ScottFooter extends HTMLElement {
                  edge to edge and meeting the rule between the rows. Below 1100px
                  every section stacks, with thin rules between. -->
             <style>
+              /* Accent links: Website Grant, Shelter Websites and the
+                 Bloomington-Normal link, solid blue that darkens to navy on
+                 hover (Scott, 2026-12-27; gradient text failed contrast). */
+              scott-footer a.footer-accent-link {
+                color: #2563eb;
+                text-decoration: underline;
+                text-underline-offset: 3px;
+                transition: color 0.2s ease;
+              }
+              scott-footer a.footer-accent-link.is-plain {
+                text-decoration: none;
+              }
+              scott-footer a.footer-accent-link:hover,
+              scott-footer a.footer-accent-link:focus-visible {
+                color: #1e3a5f;
+              }
               /* No rule or shadow where the closing band meets the
                  footer: the band runs straight into it (Scott, 2026-12-24,
                  replacing the 3px white rule of 2026-12-16). */
@@ -358,7 +374,7 @@ class ScottFooter extends HTMLElement {
             </p>
 
             <p class="footer-bar-item">
-              <a href="/markets/bloomington-normal-il" style="text-decoration: none; background: linear-gradient(90deg, #1e3a5f, #4c8bf5); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Bloomington-Normal, McLean County, Illinois, USA</a>
+              <a href="/markets/bloomington-normal-il" class="footer-accent-link is-plain">Bloomington-Normal, McLean County, Illinois, USA</a>
             </p>
 
             </div>
