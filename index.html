@@ -638,11 +638,36 @@
       .hx-pillar-link {
         color: var(--hx);
       }
+      /* The Campaigns practice as a fourth card, full width under the three,
+         its label, line and link on one row (Scott, 2026-12-27). */
+      .hx-pillar.is-campaigns {
+        --hx: #7c2d92;
+      }
+      /* Above 980px the card splits in two: label, headline and text on
+         the left, the services and link on the right. */
       .hx-also {
-        margin: 2rem 0 0;
-        font-size: 0.95rem;
-        text-align: center;
-        color: #475569;
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        column-gap: 3rem;
+        margin: 1.5rem 0 0;
+      }
+      .hx-also-side {
+        grid-column: 2;
+        grid-row: 1 / span 3;
+        align-self: stretch;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-left: 2.5rem;
+        border-left: 1px solid #e2e8f0;
+      }
+      .hx-also-side ul {
+        flex: none;
+        padding: 0;
+        border-top: 0;
+      }
+      .hx-also > p:not(.hx-verb) {
+        margin-bottom: 0;
       }
 
       /* How an engagement works: the four stages from the FAQ on a dark
@@ -835,6 +860,15 @@
         }
         .hx-pillars {
           grid-template-columns: 1fr;
+        }
+        .hx-also {
+          display: flex;
+        }
+        .hx-also-side {
+          margin-top: 1.1rem;
+          padding: 1rem 0 0;
+          border-left: 0;
+          border-top: 1px solid #eef2f7;
         }
         .hx-steps {
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1280,7 +1314,19 @@
                 <a href="/conversion-optimization" class="hx-pillar-link">Conversion Optimization<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
               </article>
             </div>
-            <p class="hx-also">Running paid campaigns too? <a href="/advertising-media-buying">Campaign strategy and media buying</a>, read from the same numbers.</p>
+            <article class="hx-pillar hx-also is-campaigns">
+              <p class="hx-verb">Campaigns</p>
+              <h3>Every platform grades itself.</h3>
+              <p>Each channel's own reporting says it's working, and the totals rarely match actual sales. Campaign strategy and media buying get planned around a business outcome, then read from the same numbers as everything else.</p>
+              <div class="hx-also-side">
+                <ul>
+                  <li>Campaign strategy &amp; planning</li>
+                  <li>Media buying &amp; execution</li>
+                  <li>Tracking &amp; attribution</li>
+                </ul>
+                <a href="/advertising-media-buying" class="hx-pillar-link">Advertising &amp; Media Buying<i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+              </div>
+            </article>
           </div>
         </section>
 
