@@ -538,8 +538,10 @@
         border-radius: 6px;
         background: linear-gradient(90deg, rgba(37, 99, 235, 0.09), transparent 60%);
       }
+      /* No wash on the dark band, just the bar icon (Scott, 2026-12-27). */
       .hx-process .hx-section-head h2 {
-        background: linear-gradient(90deg, rgba(147, 197, 253, 0.14), transparent 60%);
+        padding: 0;
+        background: none;
       }
       .hx-section-head h2::before {
         content: "";
@@ -646,17 +648,17 @@
       /* How an engagement works: the four stages from the FAQ on a dark
          band, joined by a line on wide screens. */
       .hx-process {
-        background: #0f1c2e;
+        background: #1e3f8f;
         color: rgba(255, 255, 255, 0.82);
       }
       .hx-process .hx-kicker {
-        color: #93c5fd;
+        color: #dbeafe;
       }
       .hx-process h2 {
         color: #ffffff;
       }
       .hx-process h2::before {
-        --title-bar: #93c5fd;
+        --title-bar: #dbeafe;
       }
       .hx-process .hx-section-head p {
         color: rgba(255, 255, 255, 0.75);
@@ -678,7 +680,7 @@
         left: 1.35rem;
         right: 1.35rem;
         height: 2px;
-        background: linear-gradient(90deg, #2563eb, #b45309, #15803d, #93c5fd);
+        background: linear-gradient(90deg, #ffffff, #fcd34d, #86efac, #dbeafe);
         opacity: 0.6;
       }
       .hx-steps li {
@@ -698,7 +700,7 @@
         border-radius: 50%;
         font-size: 0.85rem;
         font-weight: 700;
-        background: #0f1c2e;
+        background: #2f5597;
         color: #ffffff;
       }
       .hx-steps h3 {
@@ -712,14 +714,103 @@
         line-height: 1.55;
         color: rgba(255, 255, 255, 0.72);
       }
+      /* The note under the steps is a pill bar: the line on a frosted pill,
+         its link a white pill button (Scott, 2026-12-27). */
       .hx-process-note {
-        margin: 2.75rem 0 0;
-        padding-top: 1.75rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem 1.25rem;
+        width: fit-content;
+        max-width: 100%;
+        margin: 2.75rem auto 0;
+        padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.1);
         font-size: 0.95rem;
-        color: rgba(255, 255, 255, 0.75);
+        color: rgba(255, 255, 255, 0.88);
       }
       .hx-process-note a {
+        padding: 0.5rem 1.1rem;
+        border: 0;
+        border-radius: 999px;
+        background: #ffffff;
+        font-weight: 600;
+        color: #1e3f8f;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color 0.2s ease;
+      }
+      .hx-process-note a:hover,
+      .hx-process-note a:focus-visible {
+        background: #dbeafe;
+      }
+      @media (max-width: 736px) {
+        .hx-process-note {
+          border-radius: 16px;
+          padding: 1rem 1.25rem;
+          text-align: center;
+        }
+      }
+
+      /* Each step is its own card. Its top bar and number disc step from
+         pale to strong sky blue, reading as progress (Scott, 2026-12-27);
+         titles stay white. The cards replace the joining line. */
+      .hx-process {
+        /* Solid deep blue with faint 120px grid lines and a soft rising
+           line chart along the bottom, an analytics nod (Scott, 2026-12-27). */
+        background-color: #1e3f8f;
+        background-image:
+          url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpolygon points='0,260 120,238 240,250 360,204 480,216 600,168 720,182 840,128 960,142 1080,88 1200,58 1200,300 0,300' fill='rgba(147,197,253,0.08)'/%3E%3Cpolyline points='0,260 120,238 240,250 360,204 480,216 600,168 720,182 840,128 960,142 1080,88 1200,58' fill='none' stroke='rgba(147,197,253,0.35)' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"),
+          linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+        background-size: 100% 55%, 120px 120px, 120px 120px;
+        background-position: left bottom, -1px -1px, -1px -1px;
+        background-repeat: no-repeat, repeat, repeat;
+      }
+      .hx-steps::before {
+        display: none;
+      }
+      .hx-steps li {
+        --step: #e0f2fe;
+        padding: 1.5rem 1.4rem 1.6rem;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-top: 4px solid var(--step);
+        border-radius: 12px;
+        /* Opaque enough that the grid and chart lines behind don't run
+           through the text. */
+        background: rgba(30, 63, 143, 0.85);
+        /* Number and title on one row, the description full width below
+           (Scott, 2026-12-27). */
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        align-content: start;
+        column-gap: 0.85rem;
+      }
+      .hx-steps li > p {
+        grid-column: 1 / -1;
+        margin-top: 0.85rem;
+      }
+      .hx-steps li:nth-child(2) {
+        --step: #bae6fd;
+      }
+      .hx-steps li:nth-child(3) {
+        --step: #7dd3fc;
+      }
+      .hx-steps li:nth-child(4) {
+        --step: #38bdf8;
+      }
+      .hx-step-n {
+        margin-bottom: 0;
+        border: 0;
+        background: var(--step);
+        color: #0f1c2e;
+      }
+      .hx-steps h3 {
+        margin: 0;
         color: #ffffff;
       }
 
@@ -785,16 +876,6 @@
         .hx-steps {
           grid-template-columns: 1fr;
           gap: 1.5rem;
-        }
-        /* Number beside the text on phones, not above it. */
-        .hx-steps li {
-          display: grid;
-          grid-template-columns: 2.7rem minmax(0, 1fr);
-          column-gap: 1rem;
-        }
-        .hx-step-n {
-          grid-row: 1 / span 2;
-          margin-bottom: 0;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -1046,9 +1127,8 @@
       /* Closing call to action: a deep navy band below the Client work
          index and the grant band, then hands off to the white footer. */
       .home-cta {
-        background:
-          radial-gradient(circle at 85% 20%, rgba(76, 139, 245, 0.28), transparent 55%),
-          linear-gradient(180deg, #16294a 0%, #1e3a5f 100%);
+        /* Solid navy (Scott, 2026-12-27). */
+        background: #1e3a5f;
       }
       .home-cta h2 {
         color: #ffffff;

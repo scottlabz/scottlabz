@@ -26,9 +26,8 @@
   margin: 0 calc(50% - 50vw);
   padding: 5rem 1.5rem;
   text-align: center;
-  background:
-    radial-gradient(circle at 85% 20%, rgba(76, 139, 245, 0.28), transparent 55%),
-    linear-gradient(180deg, #16294a 0%, #1e3a5f 100%);
+  /* Solid navy (Scott, 2026-12-27). */
+  background: #1e3a5f;
 }
 
 /* Explicit sizes, not main.css's heading scale: an article's h3 is much
