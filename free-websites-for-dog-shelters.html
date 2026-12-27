@@ -809,6 +809,18 @@
       .sh-faq details[open] {
         background: rgba(201, 154, 63, 0.14);
       }
+      /* The open question's row is a slightly darker strip; the items
+         share name="faq", so opening one closes the other (Scott,
+         2026-12-27). */
+      .sh-faq summary {
+        margin: 0 -1rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      .sh-faq details[open] > summary {
+        margin-bottom: 1.1rem;
+        background: rgba(201, 154, 63, 0.16);
+      }
       .sh-faq details:hover summary h3,
       .sh-faq details[open] summary h3 {
         color: var(--s-brass-text);
@@ -1369,47 +1381,47 @@
           <p class="sh-label">Questions</p>
           <h2 id="faq-title">What shelters usually ask</h2>
           <div class="sh-faq">
-            <details>
+            <details name="faq">
               <summary><h3>Is there really no cost?</h3></summary>
               <p>The design, build, and launch are free. You pay for your own domain and hosting, which stay in your name. No purchase, payment, or social media post is required to apply.</p>
             </details>
-            <details>
+            <details name="faq">
               <summary><h3>How do you confirm our 501(c)(3) status?</h3></summary>
               <p>With the EIN on your application, checked against the IRS's public list of tax-exempt organizations. Only organizations with current 501(c)(3) status can be selected.</p>
             </details>
-            <details>
+            <details name="faq">
               <summary><h3>Do we need a building to apply?</h3></summary>
               <p>No. Foster-based shelters and rescues can apply, as long as the organization is a registered 501(c)(3).</p>
             </details>
-            <details>
+            <details name="faq">
               <summary><h3>Does it matter where we're located?</h3></summary>
               <p>No. Any registered 501(c)(3) dog shelter in the United States can apply. The work is done remotely.</p>
             </details>
-            <details>
+            <details name="faq">
               <summary><h3>We take in other animals too. Can we still apply?</h3></summary>
               <p>Yes, as long as rescuing and rehoming dogs is a central part of your mission.</p>
             </details>
-            <details>
+            <details name="faq">
               <summary><h3>Who owns the finished website?</h3></summary>
               <p>You do. The site, its content, and the domain belong to your shelter.</p>
             </details>
-            <details>
+            <details name="faq">
               <summary><h3>How do we keep our adoptable dogs current?</h3></summary>
               <p>The approach gets settled before the build starts, based on how your staff and volunteers work. If you already keep listings on an adoption service, the page can point to them.</p>
             </details>
-            <details>
+            <details name="faq">
               <summary><h3>Can donors give through the site?</h3></summary>
               <p>Your site includes a clear Donate button that goes to the giving page you already use. Taking payments on the site itself isn't included.</p>
             </details>
-            <details>
+            <details name="faq">
               <summary><h3>What if we already have a website?</h3></summary>
               <p>You can still apply. Share what isn't working about it, whether that's how it looks, how it performs, or that people can't find what they need.</p>
             </details>
-            <details>
+            <details name="faq">
               <summary><h3>Is this a raffle or drawing?</h3></summary>
               <p>No. Every application is read and scored against the criteria on this page. Shelters are selected by review, not by chance.</p>
             </details>
-            <details>
+            <details name="faq">
               <summary><h3>What happens if we're not selected?</h3></summary>
               <p>A limited number of shelters are selected at a time, and only selected shelters are contacted directly. If you haven't heard back, you're welcome to apply again.</p>
             </details>

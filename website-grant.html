@@ -713,6 +713,18 @@
       .grant .faq-item[open] {
         background: #e1ecfd;
       }
+      /* The open question's row is a slightly darker strip; the items
+         share name="faq", so opening one closes the other (Scott,
+         2026-12-27). */
+      .grant .faq-item summary {
+        margin: 0 -1rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      .grant .faq-item[open] > summary {
+        margin-bottom: 1rem;
+        background: #cddff9;
+      }
       .grant .faq-item:hover summary h3,
       .grant .faq-item[open] summary h3 {
         color: #2563eb;
@@ -1130,56 +1142,56 @@
         <section aria-labelledby="faq-title">
           <h2 id="faq-title" class="size-h3">Questions</h2>
 
-          <details class="faq-item">
+          <details class="faq-item" name="faq">
             <summary><h3>Is there really no cost?</h3></summary>
             <div class="faq-answer">
               <p>The design, build, and launch are free. You pay for your own domain and hosting, which stay in your name. No purchase, payment, or social media post is required to apply.</p>
             </div>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item" name="faq">
             <summary><h3>Is this a raffle or drawing?</h3></summary>
             <div class="faq-answer">
               <p>No. Every application is read and scored against the criteria above. Winners are selected by review, not by chance.</p>
             </div>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item" name="faq">
             <summary><h3>Who owns the finished website?</h3></summary>
             <div class="faq-answer">
               <p>You do. The site, its content, and the domain belong to your business.</p>
             </div>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item" name="faq">
             <summary><h3>What if I already have a website?</h3></summary>
             <div class="faq-answer">
               <p>You can still apply. Share what isn't working about it, whether that's how it looks, how it performs, or that customers can't find what they need.</p>
             </div>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item" name="faq">
             <summary><h3>Can nonprofits apply?</h3></summary>
             <div class="faq-answer">
               <p>Yes. Independently run Illinois nonprofits can apply under the same rules: fewer than 25 employees and at least 6 months of operation.</p>
             </div>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item" name="faq">
             <summary><h3>Can home-based businesses apply?</h3></summary>
             <div class="faq-answer">
               <p>Yes. A storefront isn't required. Contractors, photographers, home bakers, and other businesses run from home are all eligible.</p>
             </div>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item" name="faq">
             <summary><h3>What happens if I'm not selected?</h3></summary>
             <div class="faq-answer">
               <p>Only the two winners are contacted directly. Winners are announced on this website by May 1, <span data-grant-year>2027</span>, and if your business isn't listed, it wasn't selected this year. You're welcome to apply again in the next cycle.</p>
             </div>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item" name="faq">
             <summary><h3>Can I apply again next year?</h3></summary>
             <div class="faq-answer">
               <p>Yes. Applications do not carry over, so submit a new one when the next cycle opens.</p>

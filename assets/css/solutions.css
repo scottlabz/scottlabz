@@ -864,6 +864,21 @@ body:not(.is-preload) .sx-sector-list li {
 .sx-faq-list details[open] {
   background: color-mix(in srgb, var(--sx) 9%, #fff);
 }
+/* The open question's row is a slightly darker strip across the full
+   width of the item (Scott, 2026-12-27). Each page's FAQ items share one
+   name="faq", so opening one closes the one that was open. */
+.sx-faq-list summary {
+  margin: 0 -1rem;
+  padding-left: 1rem;
+  padding-right: 3.5rem;
+}
+.sx-faq-list summary::after {
+  right: 1.25rem;
+}
+.sx-faq-list details[open] > summary {
+  margin-bottom: 1rem;
+  background: color-mix(in srgb, var(--sx) 16%, #fff);
+}
 .sx-faq-more {
   max-width: 64rem;
   margin: 2rem 0 0;
