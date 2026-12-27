@@ -65,6 +65,8 @@ const REDIRECTS = {
   "/case-studies/hawkeye-fan-shop/website-security-performance-engineering": "/case-studies/hawkeye-fan-shop/website-performance-optimization",
 };
 
+const NO_ANALYTICS_COUNTRIES = new Set(["SG"]);
+
 function redirectFor(url) {
   let path = url.pathname;
   if (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
@@ -84,6 +86,15 @@ export async function onRequest(context) {
     return response;
   }
 
+  // Analytics opt-out by country (Scott, 2026-12-27): most GA4 traffic from
+  // Singapore was bots, and GA4 can't filter by country, so pages served to
+  // these countries carry data-no-analytics on <html> and gtm.js skips GTM.
+  const body = NO_ANALYTICS_COUNTRIES.has(context.request.cf?.country)
+    ? new HTMLRewriter()
+        .on("html", { element(el) { el.setAttribute("data-no-analytics", ""); } })
+        .transform(response).body
+    : response.body;
+
   const headers = new Headers(response.headers);
   const cacheControl = headers.get("cache-control") || "";
   if (!/\bno-transform\b/i.test(cacheControl)) {
@@ -96,7 +107,7 @@ export async function onRequest(context) {
     "";
 
   const compress =
-    response.body &&
+    body &&
     !response.headers.has("content-encoding") &&
     /\bgzip\b/i.test(accepts);
 
@@ -107,7 +118,7 @@ export async function onRequest(context) {
   }
 
   return new Response(
-    compress ? response.body.pipeThrough(new CompressionStream("gzip")) : response.body,
+    compress ? body.pipeThrough(new CompressionStream("gzip")) : body,
     {
       status: response.status,
       statusText: response.statusText,

@@ -25,6 +25,8 @@
   });
   w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
   function load() {
+    // Set by functions/_middleware.js for countries whose traffic was bots.
+    if (d.documentElement.hasAttribute("data-no-analytics")) return;
     var f = d.getElementsByTagName(s)[0],
       j = d.createElement(s),
       dl = l != "dataLayer" ? "&l=" + l : "";

@@ -2,7 +2,7 @@
 
 Every meaningful click on scottlabz.com pushes one named event to `window.dataLayer`. GTM forwards it to GA4 (G-08JHY36N39) through one trigger and one GA4 event tag.
 
-The code lives in `assets/js/gtm.js`, below the GTM loader. Every page that loads GTM also gets click tracking, so new pages are covered automatically.
+The code lives in `assets/js/gtm.js`, below the GTM loader. The loader skips GTM when `<html>` has `data-no-analytics`, which `functions/_middleware.js` sets for the countries in `NO_ANALYTICS_COUNTRIES` (Singapore since 2026-12-27, bot traffic). Key event in GA4: `generate_lead`, created in GA4 (Admin > Events > Custom events) from `page_view` where `page_location` contains `/thank-you`. Every page that loads GTM also gets click tracking, so new pages are covered automatically.
 
 ## Why the logic is on the site, not in GTM
 
