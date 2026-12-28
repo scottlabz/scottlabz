@@ -103,6 +103,7 @@ INSIGHT_CATEGORIES = {
     "measurement": "Measurement",
     "search-data": "Search & Data",
     "systems": "Systems",
+    "web": "Web & Digital",
 }
 
 # Field Notes and Insights both write regions of field-notes/index.html,

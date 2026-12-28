@@ -524,3 +524,105 @@ main.is-case-study .hero-box + .case-section ~ .case-section:not(.cs-explore):no
   border-radius: 0;
   box-shadow: none;
 }
+
+/* Field Note and Insight heroes: one title and lede treatment on every
+   article (Scott, 2026-12-28). The title was body-text size, smaller than
+   the lede under it, and the lede's size varied page to page, because each
+   page carried its own leftover p.major rule. These selectors outrank those
+   page rules, so every article hero reads the same. */
+.banner.style1 .content:has(.back-to-notes) h1.major {
+  margin: 0.5rem 0 0.9rem;
+  max-width: 28ch;
+  color: #0f172a;
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+.banner.style1 .content:has(.back-to-notes) h1.major + p.major {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+.banner.style1 .content:has(.back-to-notes) p.major:last-child {
+  max-width: 46rem;
+  margin: 0;
+  color: #334155;
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+.banner.style1 .content:has(.back-to-notes) p.major:last-child strong {
+  color: #0f172a;
+  font-weight: 600;
+}
+@media screen and (max-width: 736px) {
+  .banner.style1 .content:has(.back-to-notes) p.major:last-child {
+    font-size: 1.1rem;
+  }
+}
+
+/* Insight heroes: the image fills the whole hero, full width, and the
+   logo, title, back link and lede sit on it in the same 1300px column as
+   the article, over a dark navy overlay so the white text stays readable
+   (Scott, 2026-12-28; it was the theme's half and half split at full
+   screen height). */
+.banner.style1:has(.back-to-notes):has(> .image) {
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(380px, 38vw, 560px);
+  overflow: hidden;
+}
+.banner.style1:has(.back-to-notes) > .image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+.banner.style1:has(.back-to-notes) > .image img {
+  object-position: center;
+}
+.banner.style1:has(.back-to-notes) > .image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8, 15, 30, 0.9) 0%, rgba(8, 15, 30, 0.78) 55%, rgba(8, 15, 30, 0.55) 100%);
+}
+.banner.style1:has(.back-to-notes):has(> .image) > .content {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  max-width: 1300px;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  align-self: center;
+}
+.banner.style1:has(> .image) .content:has(.back-to-notes) .brand-mark a {
+  color: #fff;
+}
+.banner.style1:has(> .image) .content:has(.back-to-notes) .brand-mark img {
+  filter: invert(1);
+}
+.banner.style1:has(> .image) .content:has(.back-to-notes) h1.major {
+  color: #fff;
+}
+.banner.style1:has(> .image) .content:has(.back-to-notes) .back-to-notes {
+  color: #bfdbfe;
+}
+.banner.style1:has(> .image) .content:has(.back-to-notes) p.major:last-child {
+  color: #e2e8f0;
+}
+.banner.style1:has(> .image) .content:has(.back-to-notes) p.major:last-child strong {
+  color: #fff;
+}
+
+/* Article body lines up with the hero text above it: the hero's .content
+   has 2rem side padding, so the article column gets the same. !important
+   because every article sets padding: 0 inline on its <main>. */
+.banner.style1:has(.back-to-notes) ~ main.service-content {
+  padding-left: 2rem !important;
+  padding-right: 2rem !important;
+}

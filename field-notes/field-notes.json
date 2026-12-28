@@ -1,6 +1,30 @@
 {
-  "count": 9,
+  "count": 11,
   "notes": [
+    {
+      "slug": "half-the-users-were-one-city",
+      "file": "half-the-users-were-one-city.html",
+      "url": "https://scottlabz.com/field-notes/half-the-users-were-one-city",
+      "title": "Half the Users Were One City",
+      "summary": "Twelve of 22 users came from one city with no customers in it - and the analytics tool couldn't filter them out.",
+      "categories": [
+        "measurement"
+      ],
+      "accent": "#7c3aed",
+      "published": "2026-12-28"
+    },
+    {
+      "slug": "the-conversion-that-could-never-fire",
+      "file": "the-conversion-that-could-never-fire.html",
+      "url": "https://scottlabz.com/field-notes/the-conversion-that-could-never-fire",
+      "title": "The Conversion That Could Never Fire",
+      "summary": "The only conversion on the books was a purchase, on a site with nothing to buy.",
+      "categories": [
+        "measurement"
+      ],
+      "accent": "#0369a1",
+      "published": "2026-12-28"
+    },
     {
       "slug": "stadium-internet-ecommerce-operations",
       "file": "stadium-internet-ecommerce-operations.html",

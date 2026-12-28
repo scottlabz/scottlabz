@@ -1,5 +1,5 @@
 {
-  "count": 7,
+  "count": 9,
   "notes": [
     {
       "slug": "dashboards-nobody-opens",
@@ -84,6 +84,30 @@
         "measurement"
       ],
       "published": "2026-08-30"
+    },
+    {
+      "slug": "count-outcomes-not-attempts",
+      "file": "count-outcomes-not-attempts.html",
+      "url": "https://scottlabz.com/insights/count-outcomes-not-attempts",
+      "number": 8,
+      "title": "Count Outcomes, Not Attempts",
+      "summary": "A click on submit isn't a lead. A conversion should fire when the result exists.",
+      "categories": [
+        "measurement"
+      ],
+      "published": "2026-12-28"
+    },
+    {
+      "slug": "what-enterprise-buyers-check-first",
+      "file": "what-enterprise-buyers-check-first.html",
+      "url": "https://scottlabz.com/insights/what-enterprise-buyers-check-first",
+      "number": 9,
+      "title": "What Enterprise Buyers Check Before They Call",
+      "summary": "A vendor gets judged before the first conversation. The website is where it happens.",
+      "categories": [
+        "web"
+      ],
+      "published": "2026-12-28"
     }
   ]
 }

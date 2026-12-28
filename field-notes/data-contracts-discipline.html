@@ -106,21 +106,10 @@
         font-size: 1.05rem;
         color: #1e3a5f;
       }
-      .pattern-entry {
-        border-left: 3px solid #1e3a5f;
-        padding: 0.25rem 0 0.25rem 1.25rem;
-        margin-bottom: 1.5rem;
-      }
-
-      .pattern-entry .pattern-title {
-        font-weight: 600;
-        color: #1e3a5f;
-        font-size: 0.95rem;
-        margin-bottom: 0.35rem;
-      }
       #wrapper.divided > * {
         box-shadow: none;
-      }          .byline {
+      }
+      .byline {
         font-size: 0.85rem;
         opacity: 0.65;
         margin: 0 0 0.75rem;
@@ -133,11 +122,10 @@
       .byline a:hover {
         opacity: 0.8;
       }
-          h1.major {
+      h1.major {
         margin: 0;
       }
-          p.major {
-        font-size: 1.25rem;
+      p.major {
         margin: 0;
       }
     </style>
@@ -228,8 +216,8 @@
             It's fewer than four things, and none of them are exotic.
           </p>
 
-          <div class="pattern-entry">
-            <div class="pattern-title">Ownership</div>
+          <div class="log-entry">
+            <div class="log-title">Ownership</div>
             <p>
               Every dataset that other teams depend on needs a named owner -
               not a team name, an actual person or role accountable for it.
@@ -239,8 +227,8 @@
             </p>
           </div>
 
-          <div class="pattern-entry">
-            <div class="pattern-title">Versioning</div>
+          <div class="log-entry">
+            <div class="log-title">Versioning</div>
             <p>
               A schema or a definition doesn't get changed in place - it gets
               versioned, the way an API does. A backwards-incompatible change
@@ -252,8 +240,8 @@
             </p>
           </div>
 
-          <div class="pattern-entry">
-            <div class="pattern-title">SLAs</div>
+          <div class="log-entry">
+            <div class="log-title">SLAs</div>
             <p>
               Freshness, completeness, and accuracy need an explicit,
               agreed-on standard - how current the data is expected to be,
@@ -265,8 +253,8 @@
             </p>
           </div>
 
-          <div class="pattern-entry">
-            <div class="pattern-title">A real review gate</div>
+          <div class="log-entry">
+            <div class="log-title">A real review gate</div>
             <p>
               A change that affects a contract - a column, a firing
               condition, a definition - needs to require sign-off from the
@@ -373,9 +361,9 @@
           <h2 id="fn-related-title">Keep reading</h2>
           <div class="related-notes">
             <ul>
+              <li><a href="/field-notes/half-the-users-were-one-city" style="--accent: #7c3aed"><span class="rn-title">Half the Users Were One City</span><span class="rn-sum">Twelve of 22 users came from one city with no customers in it - and the analytics tool couldn't filter them out.</span></a></li>
+              <li><a href="/field-notes/the-conversion-that-could-never-fire" style="--accent: #0369a1"><span class="rn-title">The Conversion That Could Never Fire</span><span class="rn-sum">The only conversion on the books was a purchase, on a site with nothing to buy.</span></a></li>
               <li><a href="/field-notes/three-days-of-silence" style="--accent: #0f766e"><span class="rn-title">Three Days of Silence</span><span class="rn-sum">What a dead tracking script taught me about watching, not just monitoring.</span></a></li>
-              <li><a href="/field-notes/the-property-that-was-counting-twice" style="--accent: #db2777"><span class="rn-title">The Property That Was Counting Twice</span><span class="rn-sum">Conversions looked strong for weeks - two properties, both live, both counting the same checkout.</span></a></li>
-              <li><a href="/field-notes/why-we-stopped-trusting-the-sample-size" style="--accent: #ca8a04"><span class="rn-title">Why We Stopped Trusting the Sample Size</span><span class="rn-sum">A test was called a winner on day four - it wasn't the sample size that was the problem.</span></a></li>
             </ul>
           </div>
           <p class="related-work-all"><a href="/field-notes/">All Field Notes &rarr;</a></p>

@@ -142,6 +142,22 @@
     <meta name="twitter:image" content="https://scottlabz.com/images/og-share.png" />
 
     <style>
+      .section-block::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 6px;
+        height: 100%;
+        background: #1e3a5f;
+      }
+      .service-content h3 {
+        font-size: 1.05rem;
+        color: #1e3a5f;
+      }
+      #wrapper.divided > * {
+        box-shadow: none;
+      }
       .byline {
         font-size: 0.85rem;
         opacity: 0.65;
@@ -159,7 +175,6 @@
         margin: 0;
       }
       p.major {
-        font-size: 1.25rem;
         margin: 0;
       }
     </style>
@@ -200,10 +215,7 @@
                 style="margin-right: 0" />cott Labz
             </a>
           </p>
-          <h1 class="major">
-            Three Days of Silence: What a Dead Tracking Script Taught Me About
-            Watching, Not Just Monitoring
-          </h1>
+          <h1 class="major">Three Days of Silence</h1>
 
           <p class="major">
             <a href="/field-notes/" class="back-to-notes">
@@ -212,25 +224,20 @@
             </a>
           </p>
 
-          <blockquote>
-            A tracking script had been dead for three days before anyone noticed
-            - not because anything broke, but because nothing looked like it
-            had.
-          </blockquote>
+          <p class="major">
+            <strong>A tracking script had been dead for three days</strong>
+            before anyone noticed - not because anything broke, but because
+            nothing looked like it had.
+          </p>
         </div>
       </section>
 
       <main
         class="service-content"
         id="first"
-        style="
-          max-width: 1300px;
-          margin: 0 auto 4rem auto;
-          padding: 0;
-          box-shadow: none;
-        ">
-        <section style="margin-bottom: 2.5rem">
-          <h2>What Happened</h2>
+        style="max-width: 1300px; margin: 2rem auto; padding: 0">
+        <section class="section-block">
+          <h2>What happened</h2>
           <p>
             A few weeks ago I learned that a piece of tracking on one of my
             sites had been quietly dead for almost three days. Not broken in any
@@ -264,8 +271,8 @@
           </p>
         </section>
 
-        <section style="margin-bottom: 2.5rem">
-          <h2>What Three Days of Blind Data Actually Cost</h2>
+        <section class="section-block">
+          <h2>What three days of blind data actually cost</h2>
           <p>
             It's tempting to file this under annoying, no real harm done.
             Nothing crashed. No revenue was lost at the point of sale. But
@@ -287,8 +294,8 @@
           </p>
         </section>
 
-        <section style="margin-bottom: 2.5rem">
-          <h2>Why This Kind of Failure Is Easy to Miss</h2>
+        <section class="section-block">
+          <h2>Why this kind of failure is easy to miss</h2>
           <p>
             This failure mode doesn't look like a failure while it's happening.
             An outage announces itself. A 500 error announces itself. A checkout
@@ -327,8 +334,8 @@
           </p>
         </section>
 
-        <section style="margin-bottom: 2.5rem">
-          <h2>What I Actually Changed</h2>
+        <section class="section-block">
+          <h2>What I actually changed</h2>
           <p>
             I didn't walk away from this wanting more dashboards. I walked away
             wanting a better relationship with the ones I already had.
@@ -372,8 +379,8 @@
           </p>
         </section>
 
-        <section style="margin-bottom: 2.5rem">
-          <h2>The Real Job</h2>
+        <section class="section-block">
+          <h2>The real job</h2>
           <p>
             There's a version of this story that ends with "and that's why you
             need better tooling," and that version isn't wrong exactly. Better
@@ -395,16 +402,16 @@
           <h2 id="fn-related-title">Keep reading</h2>
           <div class="related-notes">
             <ul>
+              <li><a href="/field-notes/half-the-users-were-one-city" style="--accent: #7c3aed"><span class="rn-title">Half the Users Were One City</span><span class="rn-sum">Twelve of 22 users came from one city with no customers in it - and the analytics tool couldn't filter them out.</span></a></li>
+              <li><a href="/field-notes/the-conversion-that-could-never-fire" style="--accent: #0369a1"><span class="rn-title">The Conversion That Could Never Fire</span><span class="rn-sum">The only conversion on the books was a purchase, on a site with nothing to buy.</span></a></li>
               <li><a href="/field-notes/the-property-that-was-counting-twice" style="--accent: #db2777"><span class="rn-title">The Property That Was Counting Twice</span><span class="rn-sum">Conversions looked strong for weeks - two properties, both live, both counting the same checkout.</span></a></li>
-              <li><a href="/field-notes/why-we-stopped-trusting-the-sample-size" style="--accent: #ca8a04"><span class="rn-title">Why We Stopped Trusting the Sample Size</span><span class="rn-sum">A test was called a winner on day four - it wasn't the sample size that was the problem.</span></a></li>
-              <li><a href="/field-notes/data-contracts-discipline" style="--accent: #4338ca"><span class="rn-title">The Contract Nobody Signed</span><span class="rn-sum">Three different bugs, one missing thing in common: a data contract.</span></a></li>
             </ul>
           </div>
           <p class="related-work-all"><a href="/field-notes/">All Field Notes &rarr;</a></p>
         </section>
         <!-- FN-RELATED:END -->
         <section class="cta-band" aria-labelledby="cta-title">
-          <h2 id="cta-title">Nothing Caught This Failure. Someone Did.</h2>
+          <h2 id="cta-title">Nothing caught this failure. Someone did.</h2>
           <p>Better tooling narrows the gap. It doesn't replace the habit of still checking. See what that habit looks like applied elsewhere in our <a href="/case-studies">case studies</a>.</p>
           <ul class="actions special">
             <li><a href="/contact" class="button big wide alt">Get a Monitoring Check</a></li>
